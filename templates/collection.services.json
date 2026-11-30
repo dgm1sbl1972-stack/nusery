@@ -267,6 +267,116 @@
       "settings": {
         "cta_link": "shopify://pages/contact"
       }
+    },
+    "services_projects": {
+      "type": "sbl-services-projects",
+      "settings": {
+        "cta_link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "p1": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/R5A0511.jpg",
+            "title": "Residential lawn & garden",
+            "category": "Landscaping",
+            "size": "wide"
+          }
+        },
+        "p2": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3557-_1.jpg",
+            "title": "Vertical green wall",
+            "category": "Green Walls",
+            "size": "tall"
+          }
+        },
+        "p3": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/R5A0643.jpg",
+            "title": "Apartment landscape",
+            "category": "Landscaping",
+            "size": "normal"
+          }
+        },
+        "p4": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/6M29148-1_1.jpg",
+            "title": "Plants for every occasion",
+            "category": "Plant Rental",
+            "size": "normal"
+          }
+        },
+        "p5": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/1R5A2935.jpg",
+            "title": "Living wall installation",
+            "category": "Green Walls",
+            "size": "normal"
+          }
+        },
+        "p6": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/R5A0531.jpg",
+            "title": "Year-round garden care",
+            "category": "Maintenance",
+            "size": "tall"
+          }
+        },
+        "p7": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/R5A0542.jpg",
+            "title": "Commercial landscaping",
+            "category": "Landscaping",
+            "size": "normal"
+          }
+        },
+        "p8": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/6M29838.jpg",
+            "title": "Office & event plants",
+            "category": "Plant Rental",
+            "size": "wide"
+          }
+        },
+        "p9": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/1R5A4454.jpg",
+            "title": "Lawn & hedge upkeep",
+            "category": "Maintenance",
+            "size": "wide"
+          }
+        },
+        "p10": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/1R5A2910.jpg",
+            "title": "Green wall close-up",
+            "category": "Green Walls",
+            "size": "wide"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ]
     }
   },
   "order": [
@@ -276,6 +386,7 @@
     "service_4",
     "service_2",
     "services_process",
+    "services_projects",
     "services_clients"
   ]
 }

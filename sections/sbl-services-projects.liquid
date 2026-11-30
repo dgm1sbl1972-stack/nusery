@@ -1,0 +1,139 @@
+{%- comment -%} SBL Services: "Our Projects" filterable gallery with lightbox. {%- endcomment -%}
+{%- assign sid = section.id -%}
+<style>
+#sblg-{{ sid }}{--g:{{ section.settings.green }};--a:{{ section.settings.accent }};background:{{ section.settings.bg }};padding:{{ section.settings.pad }}px 20px}
+#sblg-{{ sid }} .sblg-wrap{max-width:1240px;margin:0 auto}
+#sblg-{{ sid }} .sblg-head{text-align:center;max-width:640px;margin:0 auto 28px}
+#sblg-{{ sid }} .sblg-eyebrow{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--a) 12%,#fff);color:var(--a);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#sblg-{{ sid }} .sblg-head h2{margin:0 0 12px;color:var(--g);font-size:clamp(28px,3.4vw,42px);line-height:1.15}
+#sblg-{{ sid }} .sblg-head p{margin:0;color:#5b6660;font-size:16px;line-height:1.6}
+#sblg-{{ sid }} .sblg-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 30px;padding:0;list-style:none}
+#sblg-{{ sid }} .sblg-tab{border:1px solid color-mix(in srgb,var(--g) 25%,transparent);background:#fff;color:var(--g);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#sblg-{{ sid }} .sblg-tab[aria-pressed="true"],#sblg-{{ sid }} .sblg-tab:hover{background:var(--g);color:#fff;border-color:var(--g)}
+#sblg-{{ sid }} .sblg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:16px;list-style:none;margin:0;padding:0}
+#sblg-{{ sid }} .sblg-item{position:relative;border-radius:16px;overflow:hidden;background:#e9e6dc}
+#sblg-{{ sid }} .sblg-item[hidden]{display:none}
+#sblg-{{ sid }} .sblg-item--tall{grid-row:span 2}
+#sblg-{{ sid }} .sblg-item--wide{grid-column:span 2}
+#sblg-{{ sid }} .sblg-item button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+#sblg-{{ sid }} .sblg-item button:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+#sblg-{{ sid }} .sblg-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+#sblg-{{ sid }} .sblg-cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,30,18,.82));color:#fff;transform:translateY(8px);opacity:.92;transition:transform .3s,opacity .3s}
+#sblg-{{ sid }} .sblg-cap small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#cfe8d6;margin-bottom:3px}
+#sblg-{{ sid }} .sblg-cap strong{font-size:15px;line-height:1.3}
+#sblg-{{ sid }} .sblg-item:hover img{transform:scale(1.06)}
+#sblg-{{ sid }} .sblg-item:hover .sblg-cap{transform:none;opacity:1}
+#sblg-{{ sid }} .sblg-cta{text-align:center;margin-top:36px}
+#sblg-{{ sid }} .sblg-cta a{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;transition:background .2s}
+#sblg-{{ sid }} .sblg-cta a:hover{background:var(--a)}
+#sblg-{{ sid }} .sblg-lb{position:fixed;inset:0;z-index:9999;background:rgba(8,18,12,.92);display:none;align-items:center;justify-content:center;padding:56px 64px}
+#sblg-{{ sid }} .sblg-lb[open]{display:flex}
+#sblg-{{ sid }} .sblg-lb figure{margin:0;max-width:100%;max-height:100%;text-align:center}
+#sblg-{{ sid }} .sblg-lb img{max-width:100%;max-height:calc(100vh - 150px);border-radius:12px;display:block;margin:0 auto}
+#sblg-{{ sid }} .sblg-lb figcaption{color:#fff;margin-top:12px;font-size:15px}
+#sblg-{{ sid }} .sblg-lb button{position:absolute;background:#fff;color:#14231A;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#sblg-{{ sid }} .sblg-lb .x{top:14px;right:14px}
+#sblg-{{ sid }} .sblg-lb .p{left:12px;top:50%;transform:translateY(-50%)}
+#sblg-{{ sid }} .sblg-lb .n{right:12px;top:50%;transform:translateY(-50%)}
+@media (prefers-reduced-motion:reduce){#sblg-{{ sid }} *{transition:none!important}}
+@media(max-width:989px){#sblg-{{ sid }} .sblg-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px}}
+@media(max-width:600px){#sblg-{{ sid }} .sblg-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px;gap:10px}#sblg-{{ sid }} .sblg-item--wide{grid-column:span 2}#sblg-{{ sid }} .sblg-cap{padding:28px 10px 10px}#sblg-{{ sid }} .sblg-cap strong{font-size:13px}#sblg-{{ sid }} .sblg-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}#sblg-{{ sid }} .sblg-tab{white-space:nowrap}#sblg-{{ sid }} .sblg-lb{padding:56px 10px}}
+</style>
+<section id="sblg-{{ sid }}" aria-labelledby="sblg-title-{{ sid }}">
+  <div class="sblg-wrap">
+    <div class="sblg-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="sblg-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="sblg-title-{{ sid }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.subheading != blank -%}<p>{{ section.settings.subheading | escape }}</p>{%- endif -%}
+    </div>
+    {%- liquid
+      assign cats = ''
+      for block in section.blocks
+        assign c = block.settings.category | strip
+        if c != blank
+          assign key = '|' | append: c | append: '|'
+          unless cats contains key
+            assign cats = cats | append: key
+          endunless
+        endif
+      endfor
+      assign cat_list = cats | remove_first: '|' | split: '||'
+    -%}
+    {%- if section.settings.show_tabs and cat_list.size > 1 -%}
+      <div class="sblg-tabs" role="group" aria-label="Filter projects">
+        <button type="button" class="sblg-tab" data-filter="all" aria-pressed="true">All</button>
+        {%- for c in cat_list -%}{%- assign cc = c | remove: '|' -%}<button type="button" class="sblg-tab" data-filter="{{ cc | handleize }}" aria-pressed="false">{{ cc | escape }}</button>{%- endfor -%}
+      </div>
+    {%- endif -%}
+    <ul class="sblg-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.image != blank -%}
+        <li class="sblg-item{% if block.settings.size == 'tall' %} sblg-item--tall{% elsif block.settings.size == 'wide' %} sblg-item--wide{% endif %}" data-cat="{{ block.settings.category | strip | handleize }}" {{ block.shopify_attributes }}>
+          <button type="button" data-full="{{ block.settings.image | image_url: width: 1800 }}" data-cap="{{ block.settings.title | escape }}" aria-label="View larger: {{ block.settings.title | default: 'project photo' | escape }}">
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 25vw, 50vw', alt: block.settings.title }}
+            {%- if block.settings.title != blank or block.settings.category != blank -%}
+              <span class="sblg-cap">{%- if block.settings.category != blank -%}<small>{{ block.settings.category | escape }}</small>{%- endif -%}<strong>{{ block.settings.title | escape }}</strong></span>
+            {%- endif -%}
+          </button>
+        </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.cta_label != blank -%}
+      <div class="sblg-cta"><a href="{{ section.settings.cta_link | default: '/pages/contact' }}">{{ section.settings.cta_label | escape }} <span aria-hidden="true">→</span></a></div>
+    {%- endif -%}
+  </div>
+  <div class="sblg-lb" role="dialog" aria-modal="true" aria-label="Project photo">
+    <button type="button" class="x" aria-label="Close">×</button>
+    <button type="button" class="p" aria-label="Previous photo">‹</button>
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+    <button type="button" class="n" aria-label="Next photo">›</button>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.getElementById('sblg-{{ sid }}');if(!root)return;
+  var tabs=root.querySelectorAll('.sblg-tab'),items=root.querySelectorAll('.sblg-item');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    var f=t.dataset.filter;tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)});
+    items.forEach(function(i){i.hidden=!(f==='all'||i.dataset.cat===f)});
+  })});
+  var lb=root.querySelector('.sblg-lb'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cur=0,last=null;
+  function vis(){return Array.prototype.filter.call(items,function(i){return !i.hidden})}
+  function show(n){var v=vis();if(!v.length)return;cur=(n+v.length)%v.length;var b=v[cur].querySelector('button');img.src=b.dataset.full;img.alt=b.dataset.cap||'';cap.textContent=b.dataset.cap||''}
+  function open(el){last=el;var v=vis();show(v.indexOf(el.closest('.sblg-item')));lb.setAttribute('open','');document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
+  function close(){lb.removeAttribute('open');document.body.style.overflow='';if(last)last.focus()}
+  items.forEach(function(i){i.querySelector('button').addEventListener('click',function(){open(this)})});
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.p').addEventListener('click',function(){show(cur-1)});
+  lb.querySelector('.n').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.hasAttribute('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+})();
+</script>
+{% schema %}
+{
+  "name": "SBL Services: Projects",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Small label","default":"Our work"},
+    {"type":"text","id":"heading","label":"Heading","default":"Our Projects"},
+    {"type":"text","id":"subheading","label":"Subheading","default":"A look at some of the green spaces we have designed, built and cared for."},
+    {"type":"checkbox","id":"show_tabs","label":"Show category filter","default":true},
+    {"type":"text","id":"cta_label","label":"Button text","default":"Start your project"},
+    {"type":"url","id":"cta_link","label":"Button link"},
+    {"type":"color","id":"bg","label":"Background","default":"#FFFFFF"},
+    {"type":"color","id":"green","label":"Heading colour","default":"#0F4D2E"},
+    {"type":"color","id":"accent","label":"Accent colour","default":"#14894B"},
+    {"type":"range","id":"pad","label":"Vertical spacing","min":20,"max":120,"step":4,"unit":"px","default":72}
+  ],
+  "blocks": [
+    {"type":"project","name":"Project photo","settings":[
+      {"type":"image_picker","id":"image","label":"Photo"},
+      {"type":"text","id":"title","label":"Title","default":"Project name"},
+      {"type":"text","id":"category","label":"Category","info":"Photos with the same category are grouped in the filter, e.g. Landscaping"},
+      {"type":"select","id":"size","label":"Tile size","options":[{"value":"normal","label":"Normal"},{"value":"tall","label":"Tall"},{"value":"wide","label":"Wide"}],"default":"normal"}
+    ]}
+  ],
+  "presets": [{"name":"SBL Services: Projects","blocks":[{"type":"project"},{"type":"project"},{"type":"project"},{"type":"project"}]}]
+}
+{% endschema %}
