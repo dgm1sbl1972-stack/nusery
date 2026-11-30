@@ -221,6 +221,46 @@
         "logos_grayscale": false,
         "clients_bg": "#eef1ea"
       }
+    },
+    "services_process": {
+      "type": "sbl-services-process",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Site Visit & Evaluation",
+            "text": "We visit your space and check sunlight, drainage, water access, soil and layout to understand exactly what it needs."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Design & Planning",
+            "text": "Our team prepares a customised green plan, with the right plants, pots and planters, to suit your home, office or project."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Client Approval",
+            "text": "You review the plan and quote, and we begin only once you are fully happy with it."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Installation & Ongoing Care",
+            "text": "We bring the design to life and keep it thriving with regular maintenance and care visits."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -229,6 +269,7 @@
     "service_3",
     "service_4",
     "service_2",
+    "services_process",
     "services_clients"
   ]
 }
