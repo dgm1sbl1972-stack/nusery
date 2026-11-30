@@ -228,29 +228,33 @@
         "s1": {
           "type": "step",
           "settings": {
-            "title": "Site Visit & Evaluation",
-            "text": "We visit your space and check sunlight, drainage, water access, soil and layout to understand exactly what it needs."
+            "icon": "search",
+            "title": "Free Site Visit",
+            "text": "Our experts visit your space to study sunlight, soil, drainage and water access, and understand what you have in mind."
           }
         },
         "s2": {
           "type": "step",
           "settings": {
-            "title": "Design & Planning",
-            "text": "Our team prepares a customised green plan, with the right plants, pots and planters, to suit your home, office or project."
+            "icon": "plan",
+            "title": "Custom Green Plan",
+            "text": "We design a plan that suits your space and budget, with the right plants, planters and layout for a home, office or project."
           }
         },
         "s3": {
           "type": "step",
           "settings": {
-            "title": "Client Approval",
-            "text": "You review the plan and quote, and we begin only once you are fully happy with it."
+            "icon": "check",
+            "title": "Your Approval",
+            "text": "You review the design and quote. Work begins only when you are completely happy with every detail."
           }
         },
         "s4": {
           "type": "step",
           "settings": {
-            "title": "Installation & Ongoing Care",
-            "text": "We bring the design to life and keep it thriving with regular maintenance and care visits."
+            "icon": "tools",
+            "title": "Installation & Care",
+            "text": "Our team brings the plan to life and keeps it thriving with scheduled maintenance and plant-care visits."
           }
         }
       },
@@ -260,7 +264,9 @@
         "s3",
         "s4"
       ],
-      "settings": {}
+      "settings": {
+        "cta_link": "shopify://pages/contact"
+      }
     }
   },
   "order": [
