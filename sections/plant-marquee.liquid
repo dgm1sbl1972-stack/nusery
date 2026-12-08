@@ -33,9 +33,15 @@
     --pm-sep: {{ section.settings.separator_color }};
     --pm-speed: {{ section.settings.speed }}s;
     padding: {{ section.settings.padding }}px 0;
-    background: {{ section.settings.page_background }};
+    background: {% if section.settings.transparent_background %}transparent{% else %}{{ section.settings.page_background }}{% endif %};
     overflow: hidden;
+    position: relative;
+    z-index: 3;
+    margin-top: -{{ section.settings.overlap_top }}px;
+    margin-bottom: -{{ section.settings.overlap_bottom }}px;
+    pointer-events: none;
   }
+  .plant-marquee--{{ section.id }} .plant-marquee__band { pointer-events: auto; }
   .plant-marquee--{{ section.id }} .plant-marquee__band {
     background: var(--pm-bg);
     transform: rotate({{ section.settings.tilt }}deg);
@@ -106,7 +112,10 @@
     { "type": "color", "id": "background", "label": "Ribbon colour", "default": "#1f5130" },
     { "type": "color", "id": "text_color", "label": "Text colour", "default": "#ffffff" },
     { "type": "color", "id": "separator_color", "label": "Separator colour", "default": "#ffd60a" },
-    { "type": "color", "id": "page_background", "label": "Background behind ribbon", "default": "#f8f4ec" }
+    { "type": "color", "id": "page_background", "label": "Background behind ribbon", "default": "#f8f4ec" },
+    { "type": "checkbox", "id": "transparent_background", "label": "See-through background", "info": "Lets the sections above and below show behind the ribbon, so it looks like it crosses over them.", "default": true },
+    { "type": "range", "id": "overlap_top", "label": "Overlap section above", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 44 },
+    { "type": "range", "id": "overlap_bottom", "label": "Overlap section below", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 0 }
   ],
   "blocks": [
     {
