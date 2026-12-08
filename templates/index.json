@@ -998,7 +998,10 @@
             "stat_7_label": "Garden & Landscape Services",
             "stat_8_value": "Bring nature home",
             "stat_8_label": "Find your next favorite",
-            "stat_color": "#1f5130"
+            "stat_color": "#1f5130",
+            "button_label": "Explore SBL Farms",
+            "button_link": "https://www.sblfarms.com/",
+            "button_new_tab": true
           },
           "blocks": {}
         }
