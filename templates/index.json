@@ -685,7 +685,10 @@
         "background": "#1f5130",
         "text_color": "#ffffff",
         "separator_color": "#ffd60a",
-        "page_background": "#f8f4ec"
+        "page_background": "#f8f4ec",
+        "transparent_background": true,
+        "overlap_top": 44,
+        "overlap_bottom": 0
       }
     },
     "1790224367bff4ff77": {
@@ -808,7 +811,6 @@
         "stat_3",
         "stat_4"
       ],
-      "disabled": true,
       "settings": {
         "background": "#fdf6ee",
         "image_1": "shopify://shop_images/IMG_5346-_1.jpg",
