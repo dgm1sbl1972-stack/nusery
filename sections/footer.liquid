@@ -1,64 +1,265 @@
-<footer class="site-footer">
-  <div class="page-width site-footer__grid">
-    <div class="site-footer__brand">
-      <a href="{{ routes.root_url }}" class="site-footer__logo">
-        {%- if section.settings.logo != blank -%}
-          {{ section.settings.logo | image_url: width: 160 | image_tag: loading: 'lazy', alt: shop.name, width: 60 }}
-        {%- endif -%}
-        <strong>{{ section.settings.brand_name | default: shop.name }}</strong>
-        {%- if section.settings.tagline != blank -%}<small>{{ section.settings.tagline }}</small>{%- endif -%}
-      </a>
-
-      {%- if section.settings.show_newsletter -%}
-        {%- form 'customer', class: 'newsletter', id: 'FooterNewsletter' -%}
+{%- liquid
+  assign wa = section.settings.whatsapp | remove: ' ' | remove: '+' | remove: '-'
+  assign tel = section.settings.phone | remove: ' ' | remove: '-'
+-%}
+<footer class="sbl-footer">
+  {%- if section.settings.show_newsletter -%}
+    <div class="sbl-footer__news">
+      <div class="page-width sbl-footer__news-inner">
+        <div class="sbl-footer__news-copy">
+          <h2>{{ section.settings.newsletter_heading }}</h2>
+          {%- if section.settings.newsletter_text != blank -%}<p>{{ section.settings.newsletter_text }}</p>{%- endif -%}
+        </div>
+        {%- form 'customer', class: 'sbl-footer__news-form', id: 'FooterNewsletter' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
-          <input type="email" name="contact[email]" placeholder="Enter email address" aria-label="Email address" required>
-          <button type="submit" aria-label="Subscribe">→</button>
-          {%- if form.posted_successfully? -%}<p class="newsletter__msg">Thanks for subscribing!</p>{%- endif -%}
+          <label class="visually-hidden" for="FooterNewsletterEmail">Email address</label>
+          <input id="FooterNewsletterEmail" type="email" name="contact[email]" placeholder="Enter your email address" autocomplete="email" required>
+          <button type="submit" class="sbl-footer__btn">{{ section.settings.newsletter_button }}</button>
+          {%- if form.posted_successfully? -%}
+            <p class="sbl-footer__news-msg" role="status">Thanks for subscribing! 🌱</p>
+          {%- elsif form.errors -%}
+            <p class="sbl-footer__news-msg sbl-footer__news-msg--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
         {%- endform -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="page-width sbl-footer__grid">
+    <div class="sbl-footer__brand">
+      <a href="{{ routes.root_url }}" class="sbl-footer__logo">
+        {%- if section.settings.logo != blank -%}
+          {%- assign logo_style = 'width: ' | append: section.settings.logo_width | append: 'px' -%}
+          {{ section.settings.logo | image_url: width: 320 | image_tag: loading: 'lazy', alt: section.settings.brand_name, style: logo_style }}
+        {%- endif -%}
+        <span>
+          <strong>{{ section.settings.brand_name | default: shop.name }}</strong>
+          {%- if section.settings.tagline != blank -%}<small>{{ section.settings.tagline }}</small>{%- endif -%}
+        </span>
+      </a>
+      {%- if section.settings.about != blank -%}
+        <div class="sbl-footer__about">{{ section.settings.about }}</div>
       {%- endif -%}
 
-      <div class="socials">
-        {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" class="social social--fb" aria-label="Facebook" target="_blank" rel="noopener">f</a>{%- endif -%}
-        {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" class="social social--ig" aria-label="Instagram" target="_blank" rel="noopener">◎</a>{%- endif -%}
-        {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" class="social social--yt" aria-label="YouTube" target="_blank" rel="noopener">▶</a>{%- endif -%}
-        {%- if settings.social_linkedin != blank -%}<a href="{{ settings.social_linkedin }}" class="social social--in" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>{%- endif -%}
+      <ul class="sbl-footer__contact">
+        {%- if section.settings.address != blank -%}
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            {%- if section.settings.map_link != blank -%}
+              <a href="{{ section.settings.map_link }}" target="_blank" rel="noopener">{{ section.settings.address }}</a>
+            {%- else -%}
+              <span>{{ section.settings.address }}</span>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+        {%- if section.settings.phone != blank -%}
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            <a href="tel:{{ tel }}">{{ section.settings.phone }}</a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.email != blank -%}
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.hours != blank -%}
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>{{ section.settings.hours }}</span>
+          </li>
+        {%- endif -%}
+      </ul>
+
+      <div class="sbl-footer__socials">
+        {%- if wa != blank -%}
+          <a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="is-fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.instagram != blank -%}
+          <a href="{{ section.settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.facebook != blank -%}
+          <a href="{{ section.settings.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="is-fill"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3A22 22 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.2v2.3H8v3.4h2.6V22H14V11.9h2.7l.4-3.4Z"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.youtube != blank -%}
+          <a href="{{ section.settings.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="is-fill"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15V9l5.2 3Z"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.linkedin != blank -%}
+          <a href="{{ section.settings.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="is-fill"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6.1V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4Z"/></svg>
+          </a>
+        {%- endif -%}
       </div>
     </div>
 
     {%- for block in section.blocks -%}
       {%- assign menu = linklists[block.settings.menu] -%}
-      <div class="site-footer__col" {{ block.shopify_attributes }}>
-        <h3>{{ block.settings.heading | default: menu.title }}</h3>
-        <ul>
-          {%- for link in menu.links -%}
-            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-          {%- endfor -%}
-        </ul>
+      <div class="sbl-footer__col" {{ block.shopify_attributes }}>
+        <details class="sbl-footer__acc" open>
+          <summary><h3>{{ block.settings.heading | default: menu.title }}</h3></summary>
+          <ul>
+            {%- for link in menu.links -%}
+              <li><a href="{{ link.url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </details>
       </div>
     {%- endfor -%}
   </div>
 
-  <div class="page-width site-footer__bottom">
-    <nav class="site-footer__legal" aria-label="Legal">
-      {%- for link in linklists[section.settings.legal_menu].links -%}
-        <a href="{{ link.url }}">{{ link.title }}</a>
-      {%- endfor -%}
-    </nav>
-    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  <div class="sbl-footer__bottom">
+    <div class="page-width sbl-footer__bottom-inner">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name | default: shop.name }}. {{ section.settings.copyright_note }}</p>
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="sbl-footer__pay" aria-label="Payment methods">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'sbl-footer__pay-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- assign legal = linklists[section.settings.legal_menu] -%}
+      {%- if legal.links.size > 0 -%}
+        <nav class="sbl-footer__legal" aria-label="Legal">
+          {%- for link in legal.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var mq = window.matchMedia('(max-width: 749px)');
+    function sync() {
+      document.querySelectorAll('.sbl-footer__acc').forEach(function (d) { d.open = !mq.matches; });
+    }
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+
+{% style %}
+  .sbl-footer { --f-bg: {{ section.settings.background }}; --f-bg2: {{ section.settings.background_2 }}; --f-accent: {{ section.settings.accent }}; --f-text: {{ section.settings.text_color }};
+    background: linear-gradient(180deg, var(--f-bg) 0%, var(--f-bg2) 100%); color: var(--f-text); font-size: 14px; line-height: 1.6; }
+  .sbl-footer a { color: inherit; text-decoration: none; transition: color .2s ease; }
+  .sbl-footer a:hover { color: var(--f-accent); text-decoration: none; }
+  .sbl-footer .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .sbl-footer__news { border-bottom: 1px solid rgba(255,255,255,.12); }
+  .sbl-footer__news-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-top: 40px; padding-bottom: 40px; }
+  .sbl-footer__news-copy h2 { margin: 0 0 4px; color: #fff; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; }
+  .sbl-footer__news-copy p { margin: 0; opacity: .85; }
+  .sbl-footer__news-form { position: relative; display: flex; gap: 10px; flex: 1 1 380px; max-width: 520px; flex-wrap: wrap; }
+  .sbl-footer__news-form input[type=email] { flex: 1 1 220px; min-width: 0; padding: 12px 16px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font: inherit; }
+  .sbl-footer__news-form input[type=email]::placeholder { color: rgba(255,255,255,.65); }
+  .sbl-footer__news-form input[type=email]:focus { outline: 2px solid var(--f-accent); outline-offset: 1px; }
+  .sbl-footer__btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border: 1px solid {{ section.settings.button_color }}; border-radius: 8px; background: {{ section.settings.button_color }}; color: {{ section.settings.button_text_color }}; font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .sbl-footer__btn:hover { background: #fff; border-color: #fff; color: #1f5130; }
+  .sbl-footer__btn:focus-visible { outline: 3px solid var(--f-accent); outline-offset: 3px; }
+  .sbl-footer__news-msg { flex-basis: 100%; margin: 4px 0 0; color: var(--f-accent); }
+  .sbl-footer__news-msg--error { color: #ffb4a8; }
+
+  .sbl-footer__grid { display: grid; grid-template-columns: 1.5fr repeat({{ section.blocks.size | at_least: 1 }}, 1fr); gap: 40px; padding-top: 52px; padding-bottom: 44px; }
+  .sbl-footer__logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .sbl-footer__logo img { height: auto; }
+  .sbl-footer__logo strong { display: block; color: #fff; font-family: var(--font-display); font-size: 22px; line-height: 1.15; }
+  .sbl-footer__logo small { display: block; margin-top: 2px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+  .sbl-footer__about { margin-bottom: 18px; max-width: 340px; opacity: .88; }
+  .sbl-footer__about p { margin: 0; }
+  .sbl-footer__contact { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
+  .sbl-footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
+  .sbl-footer__contact svg { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--f-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sbl-footer__socials { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sbl-footer__socials a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); transition: background .2s ease, transform .2s ease; }
+  .sbl-footer__socials a:hover { background: var(--f-accent); transform: translateY(-2px); }
+  .sbl-footer__socials svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.8; }
+  .sbl-footer__socials svg.is-fill { fill: #fff; stroke: none; }
+  .sbl-footer__socials svg .dot { fill: #fff; stroke: none; }
+  .sbl-footer__socials a:hover svg { stroke: #14231a; }
+  .sbl-footer__socials a:hover svg.is-fill, .sbl-footer__socials a:hover svg .dot { fill: #14231a; }
+
+  .sbl-footer__acc summary { list-style: none; cursor: default; }
+  .sbl-footer__acc summary::-webkit-details-marker { display: none; }
+  .sbl-footer__col h3 { margin: 0 0 16px; color: var(--f-accent); font-family: var(--font-display); font-size: 16px; letter-spacing: .02em; }
+  .sbl-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .sbl-footer__col a { opacity: .9; }
+  .sbl-footer__col a:hover { opacity: 1; }
+
+  .sbl-footer__bottom { border-top: 1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.12); }
+  .sbl-footer__bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; font-size: 13px; }
+  .sbl-footer__bottom p { margin: 0; opacity: .85; }
+  .sbl-footer__pay { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+  .sbl-footer__pay-icon { width: 38px; height: 24px; display: block; }
+  .sbl-footer__legal { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 989px) {
+    .sbl-footer__grid { grid-template-columns: repeat(2, 1fr); }
+    .sbl-footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 749px) {
+    .sbl-footer__news-inner { padding-top: 28px; padding-bottom: 28px; }
+    .sbl-footer__news-form { flex-basis: 100%; }
+    .sbl-footer__news-form .sbl-footer__btn { flex: 1 1 100%; }
+    .sbl-footer__grid { grid-template-columns: 1fr; gap: 0; padding-top: 32px; padding-bottom: 20px; }
+    .sbl-footer__brand { padding-bottom: 20px; }
+    .sbl-footer__col { border-top: 1px solid rgba(255,255,255,.12); }
+    .sbl-footer__acc summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+    .sbl-footer__acc summary::after { content: '+'; color: var(--f-accent); font-size: 22px; line-height: 1; }
+    .sbl-footer__acc[open] summary::after { content: '–'; }
+    .sbl-footer__col h3 { margin: 0; }
+    .sbl-footer__col ul { padding-bottom: 16px; }
+    .sbl-footer__bottom-inner { flex-direction: column; text-align: center; }
+  }
+{% endstyle %}
 
 {% schema %}
 {
   "name": "Footer",
   "class": "section-footer",
   "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo" },
-    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Nursery" },
-    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Nursery & Garden Store" },
+    { "type": "header", "content": "Newsletter" },
     { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
-    { "type": "link_list", "id": "legal_menu", "label": "Bottom menu", "default": "footer" }
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Join our green community" },
+    { "type": "text", "id": "newsletter_text", "label": "Text", "default": "Plant care tips, new arrivals and offers. No spam." },
+    { "type": "text", "id": "newsletter_button", "label": "Button label", "default": "Subscribe" },
+    { "type": "header", "content": "Brand" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 30, "max": 160, "step": 5, "unit": "px", "default": 56 },
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "SBL Nursery" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Nursery & Garden Store" },
+    { "type": "richtext", "id": "about", "label": "Short description", "default": "<p>Healthy, nursery-grown plants, pots and garden essentials, delivered fresh across Bengaluru.</p>" },
+    { "type": "header", "content": "Contact details" },
+    { "type": "textarea", "id": "address", "label": "Address" },
+    { "type": "url", "id": "map_link", "label": "Google Maps link" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "info": "With country code, e.g. 919900001972. Shows a WhatsApp icon." },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "hours", "label": "Opening hours" },
+    { "type": "header", "content": "Social links" },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "facebook", "label": "Facebook" },
+    { "type": "url", "id": "youtube", "label": "YouTube" },
+    { "type": "url", "id": "linkedin", "label": "LinkedIn" },
+    { "type": "header", "content": "Bottom bar" },
+    { "type": "text", "id": "copyright_note", "label": "Text after copyright", "default": "Grown with love in Bengaluru." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "link_list", "id": "legal_menu", "label": "Bottom links menu" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background", "label": "Background top", "default": "#1a2e10" },
+    { "type": "color", "id": "background_2", "label": "Background bottom", "default": "#0d5a24" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#e9f1e4" },
+    { "type": "color", "id": "accent", "label": "Headings and icons", "default": "#ffd60a" },
+    { "type": "color", "id": "button_color", "label": "Button", "default": "#ffd60a" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#14231a" }
   ],
   "blocks": [
     {

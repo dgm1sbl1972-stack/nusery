@@ -14,47 +14,59 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "menu_wwRYTL": {
+        "shop": {
           "type": "menu",
           "settings": {
-            "heading": "",
-            "menu": "main-menu"
+            "heading": "Shop",
+            "menu": "footer-shop"
           }
         },
-        "services": {
+        "gifting": {
           "type": "menu",
           "settings": {
-            "heading": "Services",
-            "menu": "main-menu"
+            "heading": "Gifting & Services",
+            "menu": "footer-gifting"
           }
         },
-        "about": {
+        "company": {
           "type": "menu",
           "settings": {
-            "heading": "About us",
-            "menu": "main-menu"
+            "heading": "Company",
+            "menu": "footer-company"
           }
         },
         "help": {
           "type": "menu",
           "settings": {
             "heading": "Help",
-            "menu": "footer"
+            "menu": "footer-help"
           }
         }
       },
       "block_order": [
-        "menu_wwRYTL",
-        "services",
-        "about",
+        "shop",
+        "gifting",
+        "company",
         "help"
       ],
       "settings": {
         "logo": "shopify://shop_images/Untitled_design_25.png",
-        "brand_name": "Nursery",
+        "brand_name": "SBL Nursery",
         "tagline": "Nursery & Garden Store",
         "show_newsletter": true,
-        "legal_menu": "footer"
+        "legal_menu": "",
+        "newsletter_heading": "Join our green community",
+        "newsletter_text": "Plant care tips, new arrivals and offers. No spam.",
+        "newsletter_button": "Subscribe",
+        "logo_width": 56,
+        "about": "<p>Healthy, nursery-grown plants, pots and garden essentials, delivered fresh across Bengaluru.</p>",
+        "address": "Mysore Road, New Guddadahalli, Bengaluru, Karnataka 560026",
+        "phone": "+91 99000 01972",
+        "whatsapp": "919900001972",
+        "email": "sblnursery2026@gmail.com",
+        "hours": "Mon – Sat, 9:30 am – 6:30 pm",
+        "copyright_note": "Grown with love in Bengaluru.",
+        "show_payment_icons": true
       }
     }
   },
