@@ -1,0 +1,317 @@
+{
+  "sections": {
+    "font_override": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_50494ca_Ajn3nK": {
+          "type": "ai_gen_block_50494ca",
+          "settings": {
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_50494ca_Ajn3nK"
+      ],
+      "settings": {}
+    },
+    "our_story": {
+      "type": "our-story",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "3.5L+",
+            "label": "Happy Customers"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "500+",
+            "label": "Plant Varieties"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "28+",
+            "label": "Cities Served"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9★",
+            "label": "Customer Rating"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ],
+      "settings": {
+        "background": "#fdf6ee",
+        "image_1": "shopify://shop_images/IMG_5346-_1.jpg",
+        "image_2": "shopify://shop_images/a11.jpg",
+        "image_3": "shopify://shop_images/6M29188-1.jpg",
+        "eyebrow": "About SBL Nursery",
+        "heading": "Rooted in  Passion,",
+        "heading_accent": "",
+        "heading_2": "Growing in Purpose",
+        "text": "<p>It started with one simple belief — <strong>every home deserves the joy of greenery.</strong> From a small Bangalore nursery, SBL Nursery has grown into a trusted online plant store.</p><p>We nurture every plant with care, working with skilled growers across India to bring healthy greenery to your doorstep.</p><p>Today, <strong>3.5 lakh+ families</strong> have grown with SBL Nursery — and our journey continues.</p>"
+      }
+    },
+    "values": {
+      "type": "about-values",
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "icon": "🌱",
+            "title": "Nursery-grown",
+            "text": "<p>Every plant is raised and hardened in our own Bangalore nursery before it leaves for your home.</p>"
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "icon": "🤝",
+            "title": "Honest advice",
+            "text": "<p>We tell you which plant suits your light, space and time — not just what sells.</p>"
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "icon": "📦",
+            "title": "Safe delivery",
+            "text": "<p>Plants are packed by hand so they reach you fresh, watered and upright.</p>"
+          }
+        },
+        "v4": {
+          "type": "value",
+          "settings": {
+            "icon": "💚",
+            "title": "Care after purchase",
+            "text": "<p>Our plant experts are a call or WhatsApp message away whenever you need help.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {
+        "background": "#f3f8ef",
+        "eyebrow": "What we stand for",
+        "heading": "Our",
+        "heading_accent": "Values",
+        "intro": "<p>SBL grows plants for homes, offices and gardens. These are the promises behind every order.</p>",
+        "columns": 4
+      }
+    },
+    "why_choose": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_7988465_EHzXE3": {
+          "type": "ai_gen_block_7988465",
+          "settings": {
+            "top_label": "WHY CHOOSE SBL",
+            "heading": "Your Monthly Green Dose",
+            "description": "Get curated plants, seeds and care products delivered to your door every month. Cancel anytime.",
+            "feature_heading": "Feature",
+            "sbl_heading": "SBL NURSERY",
+            "others_heading": "Others",
+            "feature_1": "Plant quality",
+            "sbl_1": "✓ Wide range of indoor, outdoor & flowering plants",
+            "others_1": "~ Limited selection",
+            "feature_2": "Pests",
+            "sbl_2": "✓ Pest-controlled",
+            "others_2": "✓",
+            "feature_3": "Repotting",
+            "sbl_3": "✓ Not required",
+            "others_3": "~ Varies; not consistent",
+            "feature_4": "Standard soil",
+            "sbl_4": "✓ Pre-mixed",
+            "others_4": "✓",
+            "feature_5": "Growing Conditions",
+            "sbl_5": "✓ Grown by experts on old farms",
+            "others_5": "✕ Outsourced",
+            "feature_6": "After-sale help",
+            "sbl_6": "✓ Expert support",
+            "others_6": "✕ None",
+            "feature_7": "Guaranteed",
+            "sbl_7": "✓ Assured quality, 14 days replacement",
+            "others_7": "~ Conditional",
+            "feature_8": "One-stop garden shop",
+            "sbl_8": "✓ Plants • Pots • Soil • Care • Services",
+            "others_8": "~ Plants-focused",
+            "background_image": "shopify://shop_images/5f384df0-2260-469a-a3fc-a1fe6a500c93.jpg",
+            "overlay_opacity": 25,
+            "section_background": "#f8f4ec",
+            "sbl_background": "#eed433",
+            "header_background": "#1f5130",
+            "feature_background": "#ffffff",
+            "heading_color": "#0d3a1d",
+            "label_color": "#09682b",
+            "description_color": "#1f5130",
+            "text_color": "#14231a",
+            "sbl_text_color": "#0d3a1d",
+            "header_text_color": "#ffffff",
+            "border_color": "#d5dfd5",
+            "desktop_width_percent": 100,
+            "border_radius": 16,
+            "section_spacing": 70
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_7988465_EHzXE3"
+      ],
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_ba26721_pkr4BH": {
+          "type": "ai_gen_block_ba26721",
+          "settings": {
+            "heading": "Customer testimonials",
+            "desktop_width_percent": 100,
+            "section_padding": 60,
+            "mobile_padding": 40,
+            "heading_size": 40,
+            "mobile_heading_size": 28,
+            "heading_spacing": 32,
+            "card_gap": 24,
+            "scroll_speed": 100,
+            "mobile_scroll_speed": 100,
+            "background_color": "#f8f4ec",
+            "card_background": "#ffffff",
+            "card_border_color": "#d9e2d9",
+            "heading_color": "#1f5130",
+            "text_color": "#14231a",
+            "muted_color": "#5b6660",
+            "rating_color": "#d99b00",
+            "placeholder_background": "#eef2ec",
+            "card_radius": 16,
+            "slide_1_name": "Priya R.",
+            "slide_1_text": "Loved the quality of the plants! They arrived fresh, healthy, and were packed really well. The plant looks beautiful in my living room. need image upload size as square box",
+            "slide_1_rating": "5",
+            "slide_1_profile": "shopify://shop_images/Peperomia_Variegated.png",
+            "slide_1_google_logo": "shopify://shop_images/image8-2.jpg",
+            "slide_1_image_one": "shopify://shop_images/6484560b-e72b-4aa8-8148-4c313a0d97dc.jpg",
+            "slide_1_image_two": "shopify://shop_images/Philo_Parisa.jpg",
+            "slide_1_image_three": "shopify://shop_images/Philosophers_With_Moistick.jpg",
+            "slide_2_name": "Arjun K.",
+            "slide_2_text": "Really happy with my purchase from SBL Nursery. The plant was healthy, exactly as shown, and delivery was smooth. Will definitely order again.",
+            "slide_2_rating": "5",
+            "slide_2_profile": "shopify://shop_images/Philo_Parisa.jpg",
+            "slide_2_google_logo": "shopify://shop_images/image8-2.jpg",
+            "slide_2_image_one": "shopify://shop_images/Barleria_ed8494b5-ffd3-47ec-a324-464066b2a214.jpg",
+            "slide_2_image_two": "shopify://shop_images/Jade_Variegated.jpg",
+            "slide_2_image_three": "shopify://shop_images/SUCCULENT_CREEPERS_-_Motihari.jpg",
+            "slide_3_name": "Sneha M.",
+            "slide_3_text": "The plant arrived in perfect condition and was packed with great care. It has already become my favourite corner of the house!",
+            "slide_3_rating": "5",
+            "slide_3_profile": "shopify://shop_images/Ceylon_Gold.jpg",
+            "slide_3_google_logo": "shopify://shop_images/image8-2.jpg",
+            "slide_3_image_one": "shopify://shop_images/PHILODENDRON_RED_WITH_MOISTICK.jpg",
+            "slide_3_image_two": "shopify://shop_images/Mandevilla.jpg",
+            "slide_3_image_three": "shopify://shop_images/Jade_Big_Leaf.jpg",
+            "slide_4_name": "Rahul S.",
+            "slide_4_text": "Great experience from ordering to delivery. The plant quality is excellent and it was delivered safely to my doorstep.",
+            "slide_4_rating": "5",
+            "slide_4_profile": "shopify://shop_images/Oxycardium_Green.jpg",
+            "slide_4_google_logo": "shopify://shop_images/image8-2.jpg",
+            "slide_4_image_one": "shopify://shop_images/Betel_Leaf.jpg",
+            "slide_4_image_two": "shopify://shop_images/Table_Rose.jpg",
+            "slide_4_image_three": "shopify://shop_images/Bougainvillea_08b05e9b-1159-4945-856c-18017e4af0a7.jpg",
+            "slide_5_name": "Ananya P.",
+            "slide_5_text": "I ordered a few indoor plants and I’m very happy with them. Fresh, healthy, and beautiful plants at a great value.",
+            "slide_5_rating": "5",
+            "slide_5_profile": "shopify://shop_images/BANANA_SUCCULENT.jpg",
+            "slide_5_google_logo": "shopify://shop_images/image8-2.jpg",
+            "slide_5_image_one": "shopify://shop_images/Philosophers_With_Moistick.jpg",
+            "slide_5_image_two": "shopify://shop_images/Oxycardium_Gold.jpg",
+            "slide_5_image_three": "shopify://shop_images/Aralia_Green.jpg",
+            "slide_6_name": "Vikram N.",
+            "slide_6_text": "SBL Nursery made it so easy to bring more greenery into my home. The plant arrived healthy and ready to grow. Highly recommended!",
+            "slide_6_rating": "5",
+            "slide_6_profile": "shopify://shop_images/mix_tray.jpg",
+            "slide_6_google_logo": "shopify://shop_images/image8-2.jpg",
+            "slide_6_image_one": "shopify://shop_images/Jade.jpg",
+            "slide_6_image_two": "shopify://shop_images/Aptenia_7f1dd54a-f428-43ad-af64-9ffef36be980.jpg",
+            "slide_6_image_three": "shopify://shop_images/Morning_Glory.jpg"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_ba26721_pkr4BH"
+      ],
+      "settings": {}
+    },
+    "care_help": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_23a7a22_wCn3DR": {
+          "type": "ai_gen_block_23a7a22",
+          "settings": {
+            "heading": "Got a Plant Problem?",
+            "text": "<p>From watering and sunlight to repotting and plant care, get simple answers from our experts.<br/></p>",
+            "button_label": "Plant Help",
+            "button_link": "shopify://pages/contact",
+            "background_image": "shopify://shop_images/Untitled_design_31.jpg",
+            "background_position": "center center",
+            "enable_overlay": true,
+            "overlay_color": "#0d3a1d",
+            "overlay_opacity": 55,
+            "desktop_width_percent": 100,
+            "text_alignment": "center",
+            "content_alignment": "center",
+            "min_height": 360,
+            "mobile_min_height": 300,
+            "background_color": "#f4f7dc",
+            "text_color": "#ffffff",
+            "button_color": "#ffd60a",
+            "button_text_color": "#0d3a1d",
+            "focus_color": "#ffd60a",
+            "heading_size": 40,
+            "mobile_heading_size": 30,
+            "text_size": 18,
+            "border_radius": 0,
+            "button_radius": 8
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_23a7a22_wCn3DR"
+      ],
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "font_override",
+    "our_story",
+    "values",
+    "why_choose",
+    "testimonials",
+    "care_help",
+    "main"
+  ]
+}
