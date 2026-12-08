@@ -775,6 +775,7 @@
     },
     "our_story": {
       "type": "our-story",
+      "disabled": true,
       "blocks": {
         "stat_1": {
           "type": "stat",
