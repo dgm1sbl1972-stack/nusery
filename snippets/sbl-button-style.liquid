@@ -22,11 +22,7 @@
   body.template-index [class^="ai-farm-feature-"][class$="__button"],
   body.template-index [class^="ai-plant-finder-"][class$="__button"],
   body.template-index [class^="ai-favourites-"][class$="__view-all"],
-  body.template-index .faq .btn,
-  /* Product card "View product" buttons */
-  body.template-index [class^="ai-cg__button-"],
-  body.template-index [class^="ai-favourites-"][class$="__view"],
-  body.template-index [class^="ai-nursery-"][class$="__view"] {
+  body.template-index .faq .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -49,9 +45,6 @@
   body.template-index [class^="ai-plant-finder-"][class$="__button"]:hover,
   body.template-index [class^="ai-favourites-"][class$="__view-all"]:hover,
   body.template-index .faq .btn:hover,
-  body.template-index [class^="ai-cg__button-"]:hover,
-  body.template-index [class^="ai-favourites-"][class$="__view"]:hover,
-  body.template-index [class^="ai-nursery-"][class$="__view"]:hover,
   body.template-index [class^="ai-hero-slider-"][class$="__button"]:focus-visible,
   body.template-index [class^="ai-services-banner-"][class$="__link"]:focus-visible,
   body.template-index [class^="ai-story__btn-"]:focus-visible,
@@ -60,10 +53,7 @@
   body.template-index [class^="ai-farm-feature-"][class$="__button"]:focus-visible,
   body.template-index [class^="ai-plant-finder-"][class$="__button"]:focus-visible,
   body.template-index [class^="ai-favourites-"][class$="__view-all"]:focus-visible,
-  body.template-index .faq .btn:focus-visible,
-  body.template-index [class^="ai-cg__button-"]:focus-visible,
-  body.template-index [class^="ai-favourites-"][class$="__view"]:focus-visible,
-  body.template-index [class^="ai-nursery-"][class$="__view"]:focus-visible {
+  body.template-index .faq .btn:focus-visible {
     background: var(--sbl-btn-hover-bg) !important;
     border-color: var(--sbl-btn-hover-bg) !important;
     color: var(--sbl-btn-hover-text) !important;
@@ -84,28 +74,8 @@
   }
   body.template-index [class^="ai-plant-category-"][class$="__cta"] [class^="ai-plant-category-"][class$="__arrow"] { color: inherit !important; }
 
-  /* Product card "Add to cart": round icon in the same colours */
-  body.template-index [class^="ai-cg__cart-"],
-  body.template-index [class^="ai-favourites-"][class$="__cart-icon"],
-  body.template-index [class^="ai-nursery-"][class$="__cart"] {
-    background: var(--sbl-btn-bg) !important;
-    color: var(--sbl-btn-text) !important;
-    box-shadow: var(--sbl-btn-shadow);
-    transition: background-color .2s ease, color .2s ease, transform .2s ease;
-  }
-  body.template-index [class^="ai-cg__add-"]:hover [class^="ai-cg__cart-"],
-  body.template-index [class^="ai-favourites-"][class$="__add"]:hover [class$="__cart-icon"],
-  body.template-index [class^="ai-nursery-"][class$="__cart"]:hover,
-  body.template-index [class^="ai-cg__add-"]:focus-visible [class^="ai-cg__cart-"],
-  body.template-index [class^="ai-favourites-"][class$="__add"]:focus-visible [class$="__cart-icon"] {
-    background: var(--sbl-btn-hover-bg) !important;
-    color: var(--sbl-btn-hover-text) !important;
-    transform: translateY(-1px);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     body.template-index [class$="__button"],
-    body.template-index [class$="__view"],
     body.template-index [class$="__link"] { transition: none !important; transform: none !important; }
   }
 </style>
