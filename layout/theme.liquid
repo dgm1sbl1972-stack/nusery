@@ -11,14 +11,13 @@
     {%- endif -%}
 
     <title>
-      {{ page_title }}
+      {%- if request.page_type == 'index' and settings.seo_home_title != blank -%}{{ settings.seo_home_title }}{%- else -%}{{ page_title }}{%- endif -%}
       {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- assign seo_site_name = settings.seo_site_name | default: shop.name -%}
+      {%- unless page_title contains seo_site_name or request.page_type == 'index' and settings.seo_home_title != blank %} &ndash; {{ seo_site_name }}{% endunless -%}
     </title>
-    {%- if page_description -%}
-      <meta name="description" content="{{ page_description | escape }}">
-    {%- endif -%}
+    {%- render 'meta-tags' -%}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

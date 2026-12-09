@@ -1,0 +1,257 @@
+{%- comment -%}
+  Site-wide SEO and social sharing meta tags.
+  Rendered once in layout/theme.liquid (and layout/password.liquid).
+  - Meta description with a fallback for pages that have none
+  - Open Graph (Facebook, WhatsApp, LinkedIn) and Twitter card tags
+  - JSON-LD structured data: Organization/LocalBusiness, WebSite, Product, Article, BreadcrumbList
+{%- endcomment -%}
+
+{%- liquid
+  assign site_name = settings.seo_site_name | default: shop.name
+  assign default_desc = settings.seo_default_description | default: shop.description
+
+  assign meta_desc = page_description
+  if meta_desc == blank
+    case request.page_type
+      when 'index'
+        assign meta_desc = default_desc
+      when 'collection'
+        assign meta_desc = 'Shop ' | append: collection.title | append: ' online from ' | append: site_name | append: '. Healthy, nursery-grown plants and garden essentials delivered to your door.'
+      when 'list-collections'
+        assign meta_desc = 'Browse all plant and pot collections at ' | append: site_name | append: ': indoor plants, flowering plants, succulents, ceramic pots, planters and plant stands.'
+      when 'blog'
+        assign meta_desc = 'Plant-care tips, gardening guides and news from ' | append: site_name | append: '.'
+      when 'search'
+        assign meta_desc = 'Search plants, pots and planters at ' | append: site_name | append: '.'
+      when 'cart'
+        assign meta_desc = 'Your shopping cart at ' | append: site_name | append: '.'
+      else
+        assign meta_desc = default_desc
+    endcase
+  endif
+  assign meta_desc = meta_desc | strip_html | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | strip_newlines | strip | truncate: 160
+
+  assign og_type = 'website'
+  assign og_title = page_title | default: site_name
+  if request.page_type == 'index'
+    assign og_title = site_name
+    if settings.seo_home_title != blank
+      assign og_title = settings.seo_home_title
+    endif
+  endif
+
+  assign og_image = settings.seo_share_image
+  if og_image == blank and page_image
+    assign og_image = page_image
+  endif
+  case request.page_type
+    when 'product'
+      assign og_type = 'product'
+      if product.featured_media
+        assign og_image = product.featured_media.preview_image
+      endif
+    when 'article'
+      assign og_type = 'article'
+      if article.image
+        assign og_image = article.image
+      endif
+    when 'collection'
+      if collection.image
+        assign og_image = collection.image
+      elsif collection.featured_image
+        assign og_image = collection.featured_image
+      endif
+  endcase
+-%}
+
+{%- if meta_desc != blank %}
+<meta name="description" content="{{ meta_desc | escape }}">
+{%- endif %}
+<meta name="robots" content="{% if request.page_type == 'search' or request.page_type == 'cart' or template.name == 'customers/account' %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
+{%- if settings.seo_geo_region != blank %}
+<meta name="geo.region" content="{{ settings.seo_geo_region | escape }}">
+{%- endif %}
+{%- if settings.seo_geo_placename != blank %}
+<meta name="geo.placename" content="{{ settings.seo_geo_placename | escape }}">
+{%- endif %}
+
+<meta property="og:site_name" content="{{ site_name | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ og_title | strip_html | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:description" content="{{ meta_desc | escape }}">
+<meta property="og:locale" content="en_IN">
+{%- if og_image != blank %}
+<meta property="og:image" content="https:{{ og_image | image_url: width: 1200 }}">
+<meta property="og:image:secure_url" content="https:{{ og_image | image_url: width: 1200 }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="{{ 1200 | divided_by: og_image.aspect_ratio | round }}">
+<meta property="og:image:alt" content="{{ og_image.alt | default: og_title | escape }}">
+{%- endif %}
+{%- if request.page_type == 'product' %}
+<meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html | remove: ',' }}">
+<meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+<meta property="product:availability" content="{% if product.available %}in stock{% else %}out of stock{% endif %}">
+{%- endif %}
+{%- if request.page_type == 'article' %}
+<meta property="article:published_time" content="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}">
+<meta property="article:author" content="{{ article.author | escape }}">
+{%- endif %}
+
+<meta name="twitter:card" content="{% if og_image != blank %}summary_large_image{% else %}summary{% endif %}">
+{%- if settings.seo_twitter_handle != blank %}
+<meta name="twitter:site" content="{{ settings.seo_twitter_handle | escape }}">
+{%- endif %}
+<meta name="twitter:title" content="{{ og_title | strip_html | escape }}">
+<meta name="twitter:description" content="{{ meta_desc | escape }}">
+{%- if og_image != blank %}
+<meta name="twitter:image" content="https:{{ og_image | image_url: width: 1200 }}">
+{%- endif %}
+
+{%- liquid
+  assign same_as = ''
+  for key in 'social_facebook,social_instagram,social_youtube,social_linkedin' | split: ','
+    if settings[key] != blank
+      assign same_as = same_as | append: settings[key] | append: '|'
+    endif
+  endfor
+  assign same_as = same_as | split: '|'
+-%}
+
+{%- if request.page_type == 'index' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  "@id": {{ shop.url | append: '/#organization' | json }},
+  "name": {{ site_name | json }},
+  "url": {{ shop.url | json }},
+  "description": {{ default_desc | strip_html | json }},
+  {%- if settings.seo_share_image != blank %}
+  "image": {{ settings.seo_share_image | image_url: width: 1200 | prepend: 'https:' | json }},
+  {%- endif %}
+  {%- if settings.seo_phone != blank %}
+  "telephone": {{ settings.seo_phone | json }},
+  {%- endif %}
+  {%- if shop.email != blank %}
+  "email": {{ shop.email | json }},
+  {%- endif %}
+  {%- if shop.address.city != blank %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ shop.address.address1 | strip | json }},
+    "addressLocality": {{ shop.address.city | json }},
+    "addressRegion": {{ shop.address.province | json }},
+    "postalCode": {{ shop.address.zip | json }},
+    "addressCountry": {{ shop.address.country_code | json }}
+  },
+  {%- endif %}
+  "sameAs": {{ same_as | json }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site_name | json }},
+  "url": {{ shop.url | json }},
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {%- capture sbl_search_target -%}{{ shop.url }}{{ routes.search_url }}?q={search_term_string}{%- endcapture -%}{{ sbl_search_target | json }},
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+{%- endif %}
+
+{%- if request.page_type == 'product' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ canonical_url | json }},
+  {%- if product.featured_media %}
+  "image": [{{ product.featured_media.preview_image | image_url: width: 1200 | prepend: 'https:' | json }}],
+  {%- endif %}
+  "description": {{ product.description | strip_html | strip_newlines | truncate: 500 | json }},
+  {%- if product.selected_or_first_available_variant.sku != blank %}
+  "sku": {{ product.selected_or_first_available_variant.sku | json }},
+  {%- endif %}
+  "brand": { "@type": "Brand", "name": {{ product.vendor | default: site_name | json }} },
+  "offers": [
+    {%- for variant in product.variants -%}
+    {
+      "@type": "Offer",
+      {%- if variant.sku != blank %}
+      "sku": {{ variant.sku | json }},
+      {%- endif %}
+      "name": {{ variant.title | json }},
+      "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      "price": {{ variant.price | divided_by: 100.0 | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "url": {{ shop.url | append: variant.url | json }},
+      "seller": { "@type": "Organization", "name": {{ site_name | json }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif %}
+
+{%- if request.page_type == 'article' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ article.title | truncate: 110 | json }},
+  "url": {{ canonical_url | json }},
+  "mainEntityOfPage": {{ canonical_url | json }},
+  {%- if article.image %}
+  "image": [{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}],
+  {%- endif %}
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "description": {{ meta_desc | json }},
+  "author": { "@type": "Organization", "name": {{ article.author | default: site_name | json }} },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site_name | json }}
+    {%- if settings.seo_share_image != blank -%},
+    "logo": { "@type": "ImageObject", "url": {{ settings.seo_share_image | image_url: width: 600 | prepend: 'https:' | json }} }
+    {%- endif %}
+  }
+}
+</script>
+{%- endif %}
+
+{%- if request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'article' or request.page_type == 'page' or request.page_type == 'blog' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+    {%- case request.page_type -%}
+      {%- when 'product' -%}
+        {%- if collection %}
+    { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ shop.url | append: collection.url | json }} },
+    { "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": {{ canonical_url | json }} }
+        {%- else %}
+    { "@type": "ListItem", "position": 2, "name": {{ product.title | json }}, "item": {{ canonical_url | json }} }
+        {%- endif -%}
+      {%- when 'collection' %}
+    { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ canonical_url | json }} }
+      {%- when 'article' %}
+    { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ shop.url | append: blog.url | json }} },
+    { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ canonical_url | json }} }
+      {%- when 'blog' %}
+    { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ canonical_url | json }} }
+      {%- when 'page' %}
+    { "@type": "ListItem", "position": 2, "name": {{ page.title | json }}, "item": {{ canonical_url | json }} }
+    {%- endcase %}
+  ]
+}
+</script>
+{%- endif %}

@@ -36,5 +36,19 @@
       { "type": "url", "id": "social_youtube", "label": "YouTube" },
       { "type": "url", "id": "social_linkedin", "label": "LinkedIn" }
     ]
+  },
+  {
+    "name": "SEO & sharing",
+    "settings": [
+      { "type": "paragraph", "content": "Meta tags used by Google and when links are shared on WhatsApp, Facebook, Instagram and X." },
+      { "type": "text", "id": "seo_site_name", "label": "Site name", "default": "SBL Nursery", "info": "Shown after page titles and in link previews. Overrides the store name." },
+      { "type": "text", "id": "seo_home_title", "label": "Homepage title", "default": "SBL Nursery | Buy Plants, Pots & Planters Online in Bangalore" },
+      { "type": "textarea", "id": "seo_default_description", "label": "Default meta description", "default": "Buy healthy indoor plants, flowering plants, succulents, ceramic pots and plant stands online from SBL Nursery, Bangalore. Delivered to your door.", "info": "Used on the homepage and any page without its own description. Keep it under 160 characters." },
+      { "type": "image_picker", "id": "seo_share_image", "label": "Default social sharing image", "info": "1200 x 630 px recommended. Used when a page has no image of its own." },
+      { "type": "text", "id": "seo_phone", "label": "Business phone (for Google)", "default": "+91 99000 01972", "info": "International format, e.g. +91 98765 43210" },
+      { "type": "text", "id": "seo_twitter_handle", "label": "X / Twitter handle", "info": "e.g. @sblnursery" },
+      { "type": "text", "id": "seo_geo_region", "label": "Geo region", "default": "IN-KA" },
+      { "type": "text", "id": "seo_geo_placename", "label": "Geo place name", "default": "Bengaluru" }
+    ]
   }
 ]
