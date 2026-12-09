@@ -137,6 +137,16 @@
   </div>
 </footer>
 
+{%- if section.settings.show_wa_float and wa != blank -%}
+  {%- capture wa_href -%}https://wa.me/{{ wa }}{% if section.settings.wa_message != blank %}?text={{ section.settings.wa_message | url_encode }}{% endif %}{%- endcapture -%}
+  <a class="sbl-wa-float sbl-wa-float--{{ section.settings.wa_position }}" href="{{ wa_href }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <span class="sbl-wa-float__btn" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    </span>
+    {%- if section.settings.wa_label != blank -%}<span class="sbl-wa-float__label">{{ section.settings.wa_label }}</span>{%- endif -%}
+  </a>
+{%- endif -%}
+
 <script>
   (function () {
     var mq = window.matchMedia('(max-width: 749px)');
@@ -293,6 +303,29 @@
     .sbl-footer__col ul { padding-bottom: 16px; }
     .sbl-footer__bottom-inner { flex-direction: column; text-align: center; }
   }
+  /* ---------- Floating WhatsApp button ---------- */
+  .sbl-wa-float { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 900; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .sbl-wa-float--right { right: 22px; flex-direction: row-reverse; }
+  .sbl-wa-float--left { left: 22px; }
+  .sbl-wa-float__btn { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #25d366; box-shadow: 0 8px 22px rgba(0,0,0,.25); transition: transform .25s ease, box-shadow .25s ease; }
+  .sbl-wa-float__btn::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1; animation: sblWaPulse 2.4s ease-out infinite; }
+  .sbl-wa-float__btn svg { width: 30px; height: 30px; fill: #fff; }
+  .sbl-wa-float__label { padding: 8px 14px; border-radius: 999px; background: #fff; color: #1f5130; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.15); opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+  .sbl-wa-float--left .sbl-wa-float__label { transform: translateX(-8px); }
+  .sbl-wa-float:hover .sbl-wa-float__btn, .sbl-wa-float:focus-visible .sbl-wa-float__btn { transform: scale(1.08); box-shadow: 0 12px 28px rgba(0,0,0,.3); }
+  .sbl-wa-float:hover .sbl-wa-float__label, .sbl-wa-float:focus-visible .sbl-wa-float__label { opacity: 1; transform: none; }
+  .sbl-wa-float:focus-visible { outline: none; }
+  .sbl-wa-float:focus-visible .sbl-wa-float__btn { outline: 3px solid #1f5130; outline-offset: 3px; }
+  @keyframes sblWaPulse { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+  body:has(.ph__bar) .sbl-wa-float { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  @media (max-width: 749px) {
+    .sbl-wa-float { bottom: calc(16px + env(safe-area-inset-bottom)); }
+    .sbl-wa-float--right { right: 16px; }
+    .sbl-wa-float--left { left: 16px; }
+    .sbl-wa-float__btn { width: 54px; height: 54px; }
+    .sbl-wa-float__label { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sbl-wa-float__btn::before { animation: none; display: none; } }
 {% endstyle %}
 
 {% schema %}
@@ -333,6 +366,10 @@
     { "type": "url", "id": "map_link", "label": "Google Maps link" },
     { "type": "text", "id": "phone", "label": "Phone" },
     { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "info": "With country code, e.g. 919900001972. Shows a WhatsApp icon." },
+    { "type": "checkbox", "id": "show_wa_float", "label": "Show floating WhatsApp button on every page", "default": true },
+    { "type": "text", "id": "wa_message", "label": "WhatsApp pre-filled message", "default": "Hi SBL Nursery, I'd like to know more about your plants." },
+    { "type": "text", "id": "wa_label", "label": "Floating button label (desktop hover)", "default": "Chat with us" },
+    { "type": "select", "id": "wa_position", "label": "Floating button position", "default": "right", "options": [ { "value": "right", "label": "Bottom right" }, { "value": "left", "label": "Bottom left" } ] },
     { "type": "text", "id": "email", "label": "Email" },
     { "type": "text", "id": "hours", "label": "Opening hours" },
     { "type": "header", "content": "Social links" },
