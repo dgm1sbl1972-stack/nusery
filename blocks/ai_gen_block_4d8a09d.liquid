@@ -113,7 +113,10 @@
       font-size: {{ block.settings.mobile_heading_size }}px;
     }
   }
-  .ai-services-banner-{{ ai_gen_id }}__heading-line { display: block; }
+  .ai-services-banner-{{ ai_gen_id }}__heading-line { display: block; white-space: nowrap; }
+  @media screen and (max-width: 749px) {
+    .ai-services-banner-{{ ai_gen_id }}__heading { max-width: none; font-size: min({{ block.settings.mobile_heading_size }}px, 5.6vw); }
+  }
   @media screen and (min-width: 750px) {
     .ai-services-banner-{{ ai_gen_id }}__heading { max-width: none; font-size: min({{ block.settings.heading_size }}px, 4.4vw); }
     .ai-services-banner-{{ ai_gen_id }}__heading-line { white-space: nowrap; }
