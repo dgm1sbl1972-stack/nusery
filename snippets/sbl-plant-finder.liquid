@@ -1,9 +1,9 @@
 {%- comment -%}
   Floating "Plant Finder" button (above the WhatsApp button) on every page.
-  Opens a panel: type a plant name or tap a quick option -> matching products from the store
-  (Shopify predictive search) -> tap one for its details, price and Add to cart.
-  Settings: Theme settings -> Plant Finder button.
-  Photo search (plant recognition) is planned; it needs a recognition API key and is not built yet.
+  Opens a panel: take or upload a photo of a plant -> Pl@ntNet identifies it -> matching products
+  from the store (Shopify predictive search) -> tap one for its details, price and Add to cart.
+  Optional: name search and quick buttons (setting). Settings: Theme settings -> Plant Finder button.
+  The Pl@ntNet API key is sent from the browser, so restrict it to the shop's domains at my.plantnet.org.
 {%- endcomment -%}
 {%- if settings.pf_show -%}
 {%- liquid
@@ -14,6 +14,7 @@
   endif
   assign pf_chips = settings.pf_chips | newline_to_br | split: '<br />'
   assign wa_digits = settings.pf_whatsapp | remove: '+' | remove: ' ' | remove: '-'
+  assign pf_key = settings.pf_plantnet_key | strip
 -%}
 <style>
   .sbl-pf-fab { position: fixed; right: 22px; bottom: calc(94px + env(safe-area-inset-bottom)); z-index: 901; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
@@ -37,7 +38,8 @@
   .sbl-pf__icon-btn:hover, .sbl-pf__icon-btn:focus-visible { background: rgba(255,255,255,.25); outline: none; }
   .sbl-pf__icon-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; }
   .sbl-pf__search { display: flex; align-items: center; gap: 8px; margin: 0 16px; padding: 0 14px; height: 46px; border-radius: 999px; background: #fff; border: 1.5px solid #d9ded3; }
-  .sbl-pf__head + .sbl-pf__search-wrap { padding: 14px 0 4px; background: #fffdf8; }
+  .sbl-pf__search-wrap { padding: 10px 0 4px; background: #fffdf8; }
+  .sbl-pf__search-wrap[hidden] { display: none; }
   .sbl-pf__search:focus-within { border-color: #1f5130; box-shadow: 0 0 0 3px rgba(31,81,48,.12); }
   .sbl-pf__search svg { width: 18px; height: 18px; fill: none; stroke: #5b6660; stroke-width: 2; flex: 0 0 auto; }
   .sbl-pf__search input { flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px; color: inherit; }
@@ -80,6 +82,27 @@
   .sbl-pf__back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; }
   .sbl-pf__help { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; font-size: 13px; color: #5b6660; }
   .sbl-pf__help a { color: #1f5130; font-weight: 700; }
+  .sbl-pf__scan { padding: 16px 16px 6px; background: #fffdf8; }
+  .sbl-pf__scan-title { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #0d3a1d; }
+  .sbl-pf__scan-text { margin: 0 0 12px; font-size: 13px; color: #5b6660; }
+  .sbl-pf__scan-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sbl-pf__scan-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; padding: 12px; border-radius: 16px; border: 1.5px dashed #b9c4b5; background: #fff; color: #1f5130; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+  .sbl-pf__scan-btn svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .sbl-pf__scan-btn--primary { background: #ffd60a; border: 1.5px solid #ffd60a; color: #0d3a1d; }
+  .sbl-pf__scan-btn:hover, .sbl-pf__scan-btn:focus-visible { background: #1f5130; border-color: #1f5130; color: #fff; transform: translateY(-1px); outline: none; }
+  .sbl-pf__file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .sbl-pf__photo { position: relative; margin: 4px 0 12px; border-radius: 14px; overflow: hidden; background: #f4f7dc; }
+  .sbl-pf__photo img { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+  .sbl-pf__photo.is-scanning::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #ffd60a; box-shadow: 0 0 14px 4px rgba(255,214,10,.7); animation: sblPfScan 1.4s ease-in-out infinite alternate; }
+  @keyframes sblPfScan { from { top: 0; } to { top: calc(100% - 3px); } }
+  .sbl-pf__match { padding: 12px 14px; border-radius: 14px; background: #f4f7dc; margin-bottom: 12px; }
+  .sbl-pf__match-name { display: block; font-size: 17px; font-weight: 800; color: #0d3a1d; line-height: 1.25; }
+  .sbl-pf__match-sci { display: block; margin-top: 2px; font-size: 13px; font-style: italic; color: #3d4a40; }
+  .sbl-pf__match-score { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: #1f5130; color: #fff; font-size: 12px; font-weight: 700; }
+  .sbl-pf__match-alt { margin: 8px 0 0; font-size: 12.5px; color: #5b6660; }
+  .sbl-pf__credit { margin: 10px 0 0; font-size: 11px; color: #8a948d; text-align: center; }
+  .sbl-pf__again { display: flex; gap: 10px; margin-top: 12px; }
+  .sbl-pf__again .sbl-pf__btn { min-height: 40px; font-size: 13px; }
   .sbl-pf__backdrop { position: fixed; inset: 0; z-index: 1099; background: rgba(13,30,20,.35); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
   .sbl-pf__backdrop.is-open { opacity: 1; visibility: visible; transition: opacity .25s ease; }
   .sbl-pf .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -91,20 +114,20 @@
     .sbl-pf-fab__label { display: none; }
     .sbl-pf { right: 0; left: 0; bottom: 0; width: 100%; height: min(88vh, 720px); border-radius: 20px 20px 0 0; transform: translateY(100%); }
   }
-  @media (prefers-reduced-motion: reduce) { .sbl-pf, .sbl-pf-fab__btn, .sbl-pf__item, .sbl-pf__btn { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .sbl-pf, .sbl-pf-fab__btn, .sbl-pf__item, .sbl-pf__btn, .sbl-pf__scan-btn { transition: none !important; } .sbl-pf__photo.is-scanning::after { animation: none; } }
 </style>
 
 <button class="sbl-pf-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="SblPlantFinder" data-pf-open>
   <span class="sbl-pf-fab__btn" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M11 20c0-6 1-10 7-14-7 0-11 3-11 8 0 3 2 5 4 6z"/><path d="M11 20c-1-4-3-6-6-7"/><circle cx="17.5" cy="16.5" r="3"/><path d="m21 20-1.4-1.4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><path d="M12 17.5c0-3 .5-5 3.2-6.6-3.6-.2-5.7 1.5-5.7 3.8 0 1.4.9 2.3 2.5 2.8z"/></svg>
   </span>
-  <span class="sbl-pf-fab__label">{{ settings.pf_button_label | default: 'Find a plant' | escape }}</span>
+  <span class="sbl-pf-fab__label">{{ settings.pf_button_label | default: 'Scan a plant' | escape }}</span>
   <span class="visually-hidden">Open {{ pf_title | escape }}</span>
 </button>
 
 <div class="sbl-pf__backdrop" data-pf-close></div>
 <div class="sbl-pf" id="SblPlantFinder" role="dialog" aria-modal="true" aria-labelledby="SblPlantFinderTitle" data-pf
-  data-search-url="{{ routes.predictive_search_url }}" data-root="{{ routes.root_url }}" data-money-format="{{ shop.money_format | strip_html | escape }}">
+  data-search-url="{{ routes.predictive_search_url }}" data-root="{{ routes.root_url }}" data-money-format="{{ shop.money_format | strip_html | escape }}" data-plantnet-key="{{ pf_key | escape }}" data-wa="{{ wa_digits | escape }}">
   <div class="sbl-pf__head">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20c0-6 1-10 7-14-7 0-11 3-11 8 0 3 2 5 4 6z"/><path d="M11 20c-1-4-3-6-6-7"/></svg>
     <div>
@@ -116,7 +139,24 @@
     </button>
   </div>
 
-  <div class="sbl-pf__search-wrap" data-pf-searchbar>
+  <div class="sbl-pf__scan" data-pf-scanbar>
+    <p class="sbl-pf__scan-title">{{ settings.pf_scan_heading | default: 'Which plant is this?' | escape }}</p>
+    <p class="sbl-pf__scan-text">{{ settings.pf_scan_text | default: 'Take or upload a clear photo of a leaf or flower. We will identify it and show the plant from our nursery.' | escape }}</p>
+    <div class="sbl-pf__scan-btns">
+      <button class="sbl-pf__scan-btn sbl-pf__scan-btn--primary" type="button" data-pf-camera>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+        Take a photo
+      </button>
+      <button class="sbl-pf__scan-btn" type="button" data-pf-upload>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>
+        Upload a photo
+      </button>
+    </div>
+    <input class="sbl-pf__file" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true" data-pf-file-camera>
+    <input class="sbl-pf__file" type="file" accept="image/*" tabindex="-1" aria-hidden="true" data-pf-file-upload>
+  </div>
+
+  <div class="sbl-pf__search-wrap" data-pf-searchbar{% unless settings.pf_show_text_search %} hidden{% endunless %}>
     <form class="sbl-pf__search" role="search" action="{{ routes.search_url }}" method="get" data-pf-form>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <label class="visually-hidden" for="SblPfInput">Search plants</label>
@@ -157,6 +197,7 @@
         </ul>
       {%- endif -%}
     </div>
+    <div data-pf-scan hidden></div>
     <div data-pf-results hidden></div>
     <div data-pf-detail hidden></div>
     {%- if wa_digits != blank -%}
@@ -178,18 +219,25 @@
   var backdrop = document.querySelector('.sbl-pf__backdrop');
   var input = panel.querySelector('[data-pf-input]');
   var home = panel.querySelector('[data-pf-home]');
+  var scanView = panel.querySelector('[data-pf-scan]');
   var results = panel.querySelector('[data-pf-results]');
   var detail = panel.querySelector('[data-pf-detail]');
   var actions = panel.querySelector('[data-pf-actions]');
   var viewLink = panel.querySelector('[data-pf-view]');
   var addBtn = panel.querySelector('[data-pf-add]');
   var searchbar = panel.querySelector('[data-pf-searchbar]');
+  var scanbar = panel.querySelector('[data-pf-scanbar]');
+  var fileCamera = panel.querySelector('[data-pf-file-camera]');
+  var fileUpload = panel.querySelector('[data-pf-file-upload]');
   var help = panel.querySelector('[data-pf-help]');
+  var textSearch = searchbar && !searchbar.hasAttribute('hidden');
   var root = panel.dataset.root || '/';
   if (root.slice(-1) !== '/') root += '/';
   var searchUrl = panel.dataset.searchUrl || (root + 'search/suggest');
   var moneyFormat = panel.dataset.moneyFormat || 'Rs. \x7B\x7Bamount}}';
-  var timer = null, lastQuery = '', controller = null, current = null;
+  var plantnetKey = panel.dataset.plantnetKey || '';
+  var wa = panel.dataset.wa || '';
+  var timer = null, lastQuery = '', controller = null, current = null, backView = 'home', scanToken = 0;
 
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   function strip(html) { var d = document.createElement('div'); d.innerHTML = html || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
@@ -214,14 +262,19 @@
     var u = src.indexOf('//') === 0 ? 'https:' + src : src;
     return u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=' + w;
   }
+  function waLink(text) {
+    return wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text) : root + 'pages/contact';
+  }
   var arrow = '<svg class="sbl-pf__item-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
   function show(view) {
     home.hidden = view !== 'home';
+    scanView.hidden = view !== 'scan';
     results.hidden = view !== 'results';
     detail.hidden = view !== 'detail';
     actions.hidden = view !== 'detail';
-    searchbar.hidden = view === 'detail';
+    scanbar.hidden = view === 'detail' || view === 'scan';
+    if (searchbar) searchbar.hidden = !textSearch || view === 'detail' || view === 'scan';
     if (help) help.hidden = view === 'detail';
   }
 
@@ -229,13 +282,39 @@
     panel.classList.add('is-open');
     backdrop.classList.add('is-open');
     fab.setAttribute('aria-expanded', 'true');
-    setTimeout(function () { input.focus(); }, 60);
+    setTimeout(function () { var b = panel.querySelector('[data-pf-camera]'); if (b) b.focus(); }, 60);
   }
   function close() {
     panel.classList.remove('is-open');
     backdrop.classList.remove('is-open');
     fab.setAttribute('aria-expanded', 'false');
     fab.focus();
+  }
+
+  /* ---------- Store search ---------- */
+  function suggest(q, limit) {
+    var url = searchUrl + '.json?q=' + encodeURIComponent(q) +
+      '&resources[type]=product&resources[limit]=' + (limit || 10) + '&resources[limit_scope]=each' +
+      '&resources[options][fields]=title,product_type,tag,variants.title,vendor,body' +
+      '&resources[options][unavailable_products]=last';
+    return fetch(url, { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { return (data && data.resources && data.resources.results && data.resources.results.products) || []; });
+  }
+
+  function listHtml(items) {
+    var html = '<ul class="sbl-pf__list">';
+    items.forEach(function (p) {
+      var handle = (p.handle || (p.url || '').split('/products/')[1] || '').split('?')[0];
+      var src = p.featured_image && p.featured_image.url ? p.featured_image.url : p.image;
+      var price = Math.round(parseFloat(p.price || p.price_min || 0) * 100);
+      html += '<li><button class="sbl-pf__item" type="button" data-pf-product="' + esc(handle) + '">' +
+        (src ? '<img src="' + esc(img(src, 160)) + '" alt="" loading="lazy" width="64" height="64">' : '<span class="sbl-pf__thumb"></span>') +
+        '<span class="sbl-pf__item-text"><span class="sbl-pf__item-title">' + esc(p.title) + '</span>' +
+        '<span class="sbl-pf__item-desc">' + esc(strip(p.body).slice(0, 110)) + '</span>' +
+        '<span class="sbl-pf__item-price">' + (p.available === false ? 'Sold out' : esc(money(price))) + '</span></span>' + arrow + '</button></li>';
+    });
+    return html + '</ul>';
   }
 
   function search(q) {
@@ -246,41 +325,143 @@
     lastQuery = q;
     show('results');
     results.innerHTML = '<p class="sbl-pf__msg">Searching…</p>';
-    if (controller) controller.abort();
-    controller = window.AbortController ? new AbortController() : null;
-    var url = searchUrl + '.json?q=' + encodeURIComponent(q) +
-      '&resources[type]=product&resources[limit]=10&resources[limit_scope]=each' +
-      '&resources[options][fields]=title,product_type,tag,variants.title,vendor,body' +
-      '&resources[options][unavailable_products]=last';
-    fetch(url, { headers: { Accept: 'application/json' }, signal: controller ? controller.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
+    suggest(q, 10)
+      .then(function (items) {
         if (q !== lastQuery) return;
-        var items = (data && data.resources && data.resources.results && data.resources.results.products) || [];
         if (!items.length) {
           results.innerHTML = '<p class="sbl-pf__msg">No plants found for “' + esc(q) + '”. Try another name, or <a href="' + root + 'collections/all">browse all plants</a>.</p>';
           return;
         }
-        var html = '<p class="sbl-pf__label">' + items.length + ' result' + (items.length > 1 ? 's' : '') + ' for “' + esc(q) + '”</p><ul class="sbl-pf__list">';
-        items.forEach(function (p) {
-          var handle = (p.handle || (p.url || '').split('/products/')[1] || '').split('?')[0];
-          var src = p.featured_image && p.featured_image.url ? p.featured_image.url : p.image;
-          var price = Math.round(parseFloat(p.price || p.price_min || 0) * 100);
-          html += '<li><button class="sbl-pf__item" type="button" data-pf-product="' + esc(handle) + '">' +
-            (src ? '<img src="' + esc(img(src, 160)) + '" alt="" loading="lazy" width="64" height="64">' : '<span class="sbl-pf__thumb"></span>') +
-            '<span class="sbl-pf__item-text"><span class="sbl-pf__item-title">' + esc(p.title) + '</span>' +
-            '<span class="sbl-pf__item-desc">' + esc(strip(p.body).slice(0, 110)) + '</span>' +
-            '<span class="sbl-pf__item-price">' + (p.available === false ? 'Sold out' : esc(money(price))) + '</span></span>' + arrow + '</button></li>';
-        });
-        html += '</ul><p class="sbl-pf__msg"><a href="' + root + 'search?type=product&q=' + encodeURIComponent(q) + '">See all results</a></p>';
-        results.innerHTML = html;
+        results.innerHTML = '<p class="sbl-pf__label">' + items.length + ' result' + (items.length > 1 ? 's' : '') + ' for “' + esc(q) + '”</p>' + listHtml(items) +
+          '<p class="sbl-pf__msg"><a href="' + root + 'search?type=product&q=' + encodeURIComponent(q) + '">See all results</a></p>';
       })
-      .catch(function (e) {
-        if (e && e.name === 'AbortError') return;
+      .catch(function () {
         results.innerHTML = '<p class="sbl-pf__msg">Search is not available right now. <a href="' + root + 'search?type=product&q=' + encodeURIComponent(q) + '">Open the search page</a>.</p>';
       });
   }
 
+  /* ---------- Photo scan (Pl@ntNet) ---------- */
+  function resize(file) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var image = new Image();
+      image.onload = function () {
+        var max = 1280, w = image.naturalWidth, h = image.naturalHeight;
+        var k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext('2d').drawImage(image, 0, 0, c.width, c.height);
+        c.toBlob(function (blob) { resolve({ blob: blob || file, preview: url }); }, 'image/jpeg', 0.85);
+      };
+      image.onerror = function () { resolve({ blob: file, preview: url }); };
+      image.src = url;
+    });
+  }
+
+  var STOP = ['plant', 'plants', 'tree', 'common', 'the', 'of', 'and', 'or', 'a', 'flower', 'flowers', 'leaf', 'garden', 'house', 'indian'];
+  function queriesFor(match) {
+    var sp = match.species || {};
+    var names = (sp.commonNames || []).slice(0, 5);
+    var genus = sp.genus && (sp.genus.scientificNameWithoutAuthor || sp.genus.scientificName);
+    var q = [];
+    names.forEach(function (n) { q.push(n); });
+    if (sp.scientificNameWithoutAuthor) q.push(sp.scientificNameWithoutAuthor);
+    if (genus) q.push(genus);
+    names.forEach(function (n) {
+      n.toLowerCase().split(/[\s,'’-]+/).forEach(function (w) { if (w.length > 3 && STOP.indexOf(w) === -1) q.push(w); });
+    });
+    var seen = {};
+    return q.filter(function (x) { x = String(x).toLowerCase().trim(); if (!x || seen[x]) return false; seen[x] = 1; return true; }).slice(0, 10);
+  }
+
+  function findProducts(queries) {
+    var found = [], seen = {};
+    function next(i) {
+      if (i >= queries.length || found.length >= 4) return Promise.resolve(found);
+      return suggest(queries[i], 6).then(function (items) {
+        items.forEach(function (p) { if (!seen[p.handle]) { seen[p.handle] = 1; found.push(p); } });
+        return next(i + 1);
+      }, function () { return next(i + 1); });
+    }
+    return next(0).then(function (list) { return list.slice(0, 6); });
+  }
+
+  function scanShell(preview, inner, scanning) {
+    scanView.innerHTML = '<button class="sbl-pf__back" type="button" data-pf-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button>' +
+      '<div class="sbl-pf__photo' + (scanning ? ' is-scanning' : '') + '"><img src="' + preview + '" alt="Your plant photo"></div>' + inner;
+  }
+  function againButtons() {
+    return '<div class="sbl-pf__again"><button class="sbl-pf__btn sbl-pf__btn--primary" type="button" data-pf-camera>Scan another</button>' +
+      '<button class="sbl-pf__btn sbl-pf__btn--ghost" type="button" data-pf-upload>Upload photo</button></div>';
+  }
+
+  function scan(file) {
+    if (!file) return;
+    var token = ++scanToken;
+    backView = 'home';
+    show('scan');
+    resize(file).then(function (r) {
+      if (token !== scanToken) return;
+      var preview = r.preview;
+      scanShell(preview, '<p class="sbl-pf__msg">Scanning your plant…</p>', true);
+      panel.querySelector('[data-pf-body]').scrollTop = 0;
+      if (!plantnetKey) {
+        scanShell(preview, '<p class="sbl-pf__msg">Photo scanning is being set up. Meanwhile, send this photo to our experts on WhatsApp and we will tell you which plant it is.</p>' +
+          '<p class="sbl-pf__msg"><a href="' + esc(waLink('Hi SBL Nursery, can you tell me which plant this is? I will send a photo.')) + '" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>' + againButtons(), false);
+        return;
+      }
+      var fd = new FormData();
+      fd.append('images', r.blob, 'plant.jpg');
+      fd.append('organs', 'auto');
+      var url = 'https://my-api.plantnet.org/v2/identify/all?api-key=' + encodeURIComponent(plantnetKey) + '&lang=en&nb-results=3&include-related-images=false';
+      fetch(url, { method: 'POST', body: fd })
+        .then(function (res) {
+          if (res.status === 404) return { results: [] };
+          if (!res.ok) { var e = new Error('plantnet'); e.status = res.status; throw e; }
+          return res.json();
+        })
+        .then(function (data) {
+          if (token !== scanToken) return;
+          var list = (data && data.results) || [];
+          var best = list[0];
+          if (!best || (best.score || 0) < 0.08) {
+            scanShell(preview, '<p class="sbl-pf__msg">We could not recognise this plant. Try a closer, well-lit photo of one leaf or flower.</p>' +
+              '<p class="sbl-pf__msg"><a href="' + esc(waLink('Hi SBL Nursery, can you tell me which plant this is? I will send a photo.')) + '" target="_blank" rel="noopener">Or ask our experts on WhatsApp</a></p>' + againButtons(), false);
+            return;
+          }
+          var sp = best.species || {};
+          var common = (sp.commonNames && sp.commonNames[0]) || sp.scientificNameWithoutAuthor || 'Unknown plant';
+          var sci = sp.scientificNameWithoutAuthor || '';
+          var pct = Math.round((best.score || 0) * 100);
+          var alts = list.slice(1).map(function (x) { var s = x.species || {}; return (s.commonNames && s.commonNames[0]) || s.scientificNameWithoutAuthor; }).filter(Boolean);
+          var matchHtml = '<div class="sbl-pf__match"><span class="sbl-pf__match-name">' + esc(common.charAt(0).toUpperCase() + common.slice(1)) + '</span>' +
+            (sci && sci.toLowerCase() !== common.toLowerCase() ? '<span class="sbl-pf__match-sci">' + esc(sci) + '</span>' : '') +
+            '<span class="sbl-pf__match-score">' + (pct >= 50 ? pct + '% match' : 'Possible match (' + pct + '%)') + '</span>' +
+            (alts.length ? '<p class="sbl-pf__match-alt">Could also be: ' + esc(alts.join(', ')) + '</p>' : '') + '</div>';
+          scanShell(preview, matchHtml + '<p class="sbl-pf__msg">Looking for it in our nursery…</p>', false);
+          var queries = queriesFor(best);
+          list.slice(1, 2).forEach(function (x) { queriesFor(x).slice(0, 2).forEach(function (q) { queries.push(q); }); });
+          return findProducts(queries).then(function (items) {
+            if (token !== scanToken) return;
+            var credit = '<p class="sbl-pf__credit">Plant recognition by Pl@ntNet</p>';
+            if (items.length) {
+              scanShell(preview, matchHtml + '<p class="sbl-pf__label">From our nursery</p>' + listHtml(items) + againButtons() + credit, false);
+            } else {
+              scanShell(preview, matchHtml + '<p class="sbl-pf__msg">We do not have this plant in our online store yet.</p>' +
+                '<p class="sbl-pf__msg"><a href="' + esc(waLink('Hi SBL Nursery, do you have ' + common + (sci ? ' (' + sci + ')' : '') + '?')) + '" target="_blank" rel="noopener">Ask if we have it at the nursery</a></p>' + againButtons() + credit, false);
+            }
+            backView = 'scan';
+          });
+        })
+        .catch(function (e) {
+          if (token !== scanToken) return;
+          var msg = e && e.status === 429 ? 'Photo scanning is busy right now. Please try again later.' : 'Photo scanning is not available right now. Please try again in a moment.';
+          scanShell(preview, '<p class="sbl-pf__msg">' + msg + '</p><p class="sbl-pf__msg"><a href="' + esc(waLink('Hi SBL Nursery, can you tell me which plant this is? I will send a photo.')) + '" target="_blank" rel="noopener">Ask our experts on WhatsApp</a></p>' + againButtons(), false);
+        });
+    });
+  }
+
+  /* ---------- Product detail ---------- */
   function renderDetail(p) {
     current = p;
     var variants = p.variants || [];
@@ -318,8 +499,9 @@
     addBtn.textContent = v.available ? 'Add to cart' : 'Sold out';
   }
 
-  function loadProduct(handle) {
+  function loadProduct(handle, from) {
     if (!handle) return;
+    backView = from;
     show('detail');
     detail.innerHTML = '<p class="sbl-pf__msg">Loading…</p>';
     fetch(root + 'products/' + encodeURIComponent(handle) + '.js', { headers: { Accept: 'application/json' } })
@@ -328,26 +510,40 @@
       .catch(function () { window.location.assign(root + 'products/' + handle); });
   }
 
+  /* ---------- Events ---------- */
   fab.addEventListener('click', open);
   panel.querySelectorAll('[data-pf-close]').forEach(function (b) { b.addEventListener('click', close); });
   backdrop.addEventListener('click', close);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && panel.classList.contains('is-open')) close();
   });
-  input.addEventListener('input', function () {
-    clearTimeout(timer);
-    var q = input.value;
-    timer = setTimeout(function () { search(q); }, 250);
+  [fileCamera, fileUpload].forEach(function (f) {
+    f.addEventListener('change', function () { var file = f.files && f.files[0]; f.value = ''; scan(file); });
   });
-  panel.querySelector('[data-pf-form]').addEventListener('submit', function (e) {
-    e.preventDefault(); clearTimeout(timer); search(input.value);
-  });
+  if (input) {
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      var q = input.value;
+      timer = setTimeout(function () { search(q); }, 250);
+    });
+    panel.querySelector('[data-pf-form]').addEventListener('submit', function (e) {
+      e.preventDefault(); clearTimeout(timer); search(input.value);
+    });
+  }
   panel.addEventListener('click', function (e) {
+    if (e.target.closest('[data-pf-camera]')) { fileCamera.click(); return; }
+    if (e.target.closest('[data-pf-upload]')) { fileUpload.click(); return; }
     var chip = e.target.closest('[data-pf-chip]');
     if (chip) { input.value = chip.dataset.pfChip; search(chip.dataset.pfChip); return; }
     var item = e.target.closest('[data-pf-product]');
-    if (item) { loadProduct(item.dataset.pfProduct); return; }
-    if (e.target.closest('[data-pf-back]')) { show(lastQuery ? 'results' : 'home'); input.focus(); }
+    if (item) {
+      var from = scanView.contains(item) ? 'scan' : (results.contains(item) ? 'results' : 'home');
+      loadProduct(item.dataset.pfProduct, from); return;
+    }
+    if (e.target.closest('[data-pf-back]')) {
+      if (!detail.hidden) { show(backView === 'scan' ? 'scan' : (backView === 'results' && lastQuery ? 'results' : 'home')); }
+      else { scanToken++; show('home'); }
+    }
   });
   panel.addEventListener('change', function (e) {
     if (e.target.matches('[data-pf-variant]') && current) {

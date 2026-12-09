@@ -56,7 +56,12 @@
     "settings": [
       { "type": "paragraph", "content": "A floating yellow leaf button above the WhatsApp button. Customers search for a plant and see its details, price and Add to cart." },
       { "type": "checkbox", "id": "pf_show", "label": "Show Plant Finder button on every page", "default": true },
-      { "type": "text", "id": "pf_button_label", "label": "Button label (desktop hover)", "default": "Find a plant" },
+      { "type": "text", "id": "pf_button_label", "label": "Button label (desktop hover)", "default": "Scan a plant" },
+      { "type": "header", "content": "Photo scan" },
+      { "type": "text", "id": "pf_plantnet_key", "label": "Pl@ntNet API key", "info": "Free key from my.plantnet.org. In your Pl@ntNet account, restrict the key to sblnursery.in so it only works on your site. Without a key, the photo buttons send customers to WhatsApp." },
+      { "type": "text", "id": "pf_scan_heading", "label": "Scan heading", "default": "Which plant is this?" },
+      { "type": "textarea", "id": "pf_scan_text", "label": "Scan instructions", "default": "Take or upload a clear photo of a leaf or flower. We will identify it and show the plant from our nursery." },
+      { "type": "checkbox", "id": "pf_show_text_search", "label": "Also show search by name", "default": false },
       { "type": "text", "id": "pf_title", "label": "Panel title", "default": "Plant Finder" },
       { "type": "text", "id": "pf_intro", "label": "Panel subtitle", "default": "Search our plants and pots" },
       { "type": "text", "id": "pf_placeholder", "label": "Search placeholder", "default": "Type a plant name, e.g. jade" },
