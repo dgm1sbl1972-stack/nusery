@@ -63,7 +63,7 @@
   .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__icon-link svg,
   .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__search svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; }
   .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__mobile-toggle { display: none; }
-  .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__mobile-search { display: none; }
+  .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__mobile-search { display: none; } .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__mobile-row { display: none; } .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__farms.ai-nursery-header__farms--mobile { display: none; }
   .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .45); }
   .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__drawer-head,
   .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__subhead { display: none; }
@@ -133,6 +133,7 @@
     .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__nav > .ai-nursery-header__farms { justify-content: center; margin: 20px 0 0; padding: 14px 18px; font-size: 15px; gap: 8px; border-bottom: 0; }
     .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__nav > .ai-nursery-header__farms > svg:first-child { display: inline-block; }
   }
+  @media screen and (max-width: 749px) { .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__mobile-row { display: flex; align-items: stretch; gap: 8px; grid-column: 1 / -1; grid-row: 2; margin: 2px 0 10px; } .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__mobile-row .ai-nursery-header__mobile-search { flex: 1 1 auto; min-width: 0; margin: 0; } .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__farms.ai-nursery-header__farms--mobile { display: inline-flex; flex: 0 0 auto; height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; font-size: 13px; gap: 6px; } .ai-nursery-header-{{ ai_gen_id }} .ai-nursery-header__farms--mobile > svg:first-child { display: inline-block; } }
   @keyframes ai-nh-drop-{{ ai_gen_id }} { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 {% endstyle %}
 
@@ -211,7 +212,7 @@
       <a class="ai-nursery-header__icon-link" href="{{ routes.cart_url }}" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count-badge" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
       <a class="ai-nursery-header__icon-link" href="{{ block.settings.wishlist_link | default: '/pages/wishlist' }}" aria-label="Wishlist" data-wishlist-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.3Z"/></svg><span class="cart-count-badge" data-wishlist-count hidden>0</span></a>
     </div>
-    <form class="ai-nursery-header__mobile-search" action="{{ routes.search_url }}" method="get" role="search"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ block.settings.search_placeholder | escape }}" aria-label="{{ block.settings.search_placeholder | escape }}"></form>
+    <div class="ai-nursery-header__mobile-row"><form class="ai-nursery-header__mobile-search" action="{{ routes.search_url }}" method="get" role="search"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ block.settings.search_placeholder | escape }}" aria-label="{{ block.settings.search_placeholder | escape }}"></form>{%- if block.settings.show_farms_button and block.settings.farms_label != blank -%}<a class="ai-nursery-header__farms ai-nursery-header__farms--mobile" href="{{ block.settings.farms_link | default: 'https://www.sblfarms.com/' }}"{% if block.settings.farms_new_tab %} target="_blank" rel="noopener"{% endif %} aria-label="{{ block.settings.farms_label | escape }}{% if block.settings.farms_new_tab %} (opens in a new tab){% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 0-9 5-13-6 0-9 2-10 6"/><path d="M12 21c0-4-2-7-7-8 1 4 3 7 7 8z"/></svg><span aria-hidden="true">{{ block.settings.farms_label | remove: 'Visit ' | escape }}</span><svg class="ai-nursery-header__farms-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>{%- endif -%}</div>
   </div>
 </site-navigation-{{ ai_gen_id }}>
 
