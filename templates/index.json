@@ -1466,7 +1466,8 @@
             "placeholder_color": "#f4f7dc",
             "placeholder_icon_color": "#5b6660"
           },
-          "blocks": {}
+          "blocks": {},
+          "disabled": true
         }
       },
       "block_order": [
@@ -1571,6 +1572,89 @@
       ],
       "name": "header section",
       "settings": {}
+    },
+    "trust_shelf": {
+      "type": "sbl-trust-shelf",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "3.5 Lakh+",
+            "subtitle": "Happy Plant Families",
+            "icon": "people",
+            "plant": "aglaonema",
+            "pot": "green"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "On-Time",
+            "subtitle": "Plant Delivery",
+            "icon": "truck",
+            "plant": "broadleaf",
+            "pot": "yellow"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Healthy Plants,",
+            "subtitle": "Carefully Packed",
+            "icon": "box",
+            "plant": "lemon",
+            "pot": "green"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Professional",
+            "subtitle": "Garden Services",
+            "icon": "hand",
+            "plant": "climber",
+            "pot": "green"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "title": "Landscape &",
+            "subtitle": "Green Wall Solutions",
+            "icon": "house",
+            "plant": "pothos",
+            "pot": "yellow"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "title": "Quality Plants,",
+            "subtitle": "Grown with Care",
+            "icon": "badge",
+            "plant": "lily",
+            "pot": "green"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ],
+      "settings": {
+        "heading": "",
+        "tilt": 3,
+        "padding_top": 28,
+        "padding_bottom": 24,
+        "wall_color": "#f4ede1",
+        "wood_color": "#c99563",
+        "text_color": "#1f5130",
+        "accent_color": "#e0a800"
+      }
     }
   },
   "order": [
@@ -1596,6 +1680,7 @@
     "1790763684301c8e59",
     "cta_banner",
     "17902340700a400c12",
+    "trust_shelf",
     "blocks_RhAKba"
   ]
 }

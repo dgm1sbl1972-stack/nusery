@@ -1,0 +1,355 @@
+{%- comment -%}
+  Interactive 3D plant shelf: trust points standing on a wooden shelf.
+  Each block = one plant + icon + two lines of text. Plants are drawn in SVG
+  (or replaced by an uploaded transparent PNG). The scene tilts with the
+  pointer, plants lift on hover, and items drop onto the shelf on first view.
+{%- endcomment -%}
+<section class="sbl-shelf sbl-shelf--{{ section.id }}" data-sbl-shelf style="--tilt: {{ section.settings.tilt }};">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="shelfPotShade" x1="0" x2="1">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+      </linearGradient>
+      <g id="shelfLeafAg"><path d="M0 0C-12-14-14-34 0-52 14-34 12-14 0 0Z" fill="#2f7a33"/><path d="M0-4C-6-16-7-32 0-46 7-32 6-16 0-4Z" fill="#d8d35c"/><path d="M0 0V-48" stroke="#2f7a33" stroke-width="1.2"/></g>
+      <g id="shelfLeafBroad"><path d="M0 0C-17-10-21-33 0-47 21-33 17-10 0 0Z" fill="#3d9a3a"/><path d="M0 0C-8-12-9-30 0-44" fill="none" stroke="#7cc04b" stroke-width="2" opacity=".6"/><path d="M0 0V-44" stroke="#2a6e2a" stroke-width="1.3"/></g>
+      <g id="shelfLeafSmall"><path d="M0 0C-6-5-8-14 0-20 8-14 6-5 0 0Z" fill="#4a9b35"/><path d="M0 0V-18" stroke="#2f7a33" stroke-width=".8"/></g>
+      <g id="shelfLeafHeart"><path d="M0 0C-14-6-16-22-6-26-2-27 0-24 0-22 0-24 2-27 6-26 16-22 14-6 0 0Z" fill="#5fae3a"/><path d="M-1-3C-6-10-6-17-3-21" fill="none" stroke="#e5e07a" stroke-width="2" opacity=".8"/></g>
+      <g id="shelfLeafLance"><path d="M0 0C-7-16-7-40 0-60 7-40 7-16 0 0Z" fill="#3f8f33"/><path d="M0 0V-56" stroke="#2a6e2a" stroke-width="1"/></g>
+      <g id="shelfFlower"><g fill="#ffd21f"><ellipse cx="0" cy="-5" rx="3" ry="5"/><ellipse cx="0" cy="-5" rx="3" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-5" rx="3" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="3" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-5" rx="3" ry="5" transform="rotate(288)"/></g><circle r="2.2" fill="#e08a1e"/></g>
+      <g id="shelfLily"><g fill="#ffcc1a"><path d="M0 0C-3-6-2-14 0-18 2-14 3-6 0 0Z"/><path d="M0 0C-3-6-2-14 0-18 2-14 3-6 0 0Z" transform="rotate(60)"/><path d="M0 0C-3-6-2-14 0-18 2-14 3-6 0 0Z" transform="rotate(120)"/><path d="M0 0C-3-6-2-14 0-18 2-14 3-6 0 0Z" transform="rotate(180)"/><path d="M0 0C-3-6-2-14 0-18 2-14 3-6 0 0Z" transform="rotate(240)"/><path d="M0 0C-3-6-2-14 0-18 2-14 3-6 0 0Z" transform="rotate(300)"/></g><circle r="2.4" fill="#e3891c"/></g>
+    </defs>
+  </svg>
+
+  {%- if section.settings.heading != blank -%}
+    <div class="sbl-shelf__head">
+      <h2 class="sbl-shelf__title">{{ section.settings.heading }}</h2>
+    </div>
+  {%- endif -%}
+
+  <div class="sbl-shelf__viewport">
+    <div class="sbl-shelf__scene">
+      <div class="sbl-shelf__row">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            if block.settings.pot == 'yellow'
+              assign pot = '#f2c30f'
+              assign pot2 = '#ffd93b'
+            elsif block.settings.pot == 'terracotta'
+              assign pot = '#b85a2e'
+              assign pot2 = '#d77a49'
+            else
+              assign pot = '#1d6a3a'
+              assign pot2 = '#2f8a4c'
+            endif
+            assign tag = 'div'
+            if block.settings.link != blank
+              assign tag = 'a'
+            endif
+          -%}
+          <{{ tag }} class="sbl-shelf__item"{% if tag == 'a' %} href="{{ block.settings.link }}"{% endif %} style="--i: {{ forloop.index0 }}; --pot: {{ pot }}; --pot2: {{ pot2 }};" {{ block.shopify_attributes }}>
+            <div class="sbl-shelf__plant-depth">
+              <div class="sbl-shelf__plant">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', class: 'sbl-shelf__photo' }}
+                {%- else -%}
+                  <svg viewBox="0 0 100 130" aria-hidden="true" class="sbl-shelf__svg">
+                    <g class="sbl-shelf__foliage">
+                      {%- case block.settings.plant -%}
+                        {%- when 'aglaonema' -%}
+                          <use href="#shelfLeafAg" transform="translate(50 92) rotate(-62) scale(.85)"/>
+                          <use href="#shelfLeafAg" transform="translate(50 92) rotate(62) scale(.85)"/>
+                          <use href="#shelfLeafAg" transform="translate(50 92) rotate(-38) scale(1.05)"/>
+                          <use href="#shelfLeafAg" transform="translate(50 92) rotate(38) scale(1.05)"/>
+                          <use href="#shelfLeafAg" transform="translate(50 92) rotate(-14) scale(1.2)"/>
+                          <use href="#shelfLeafAg" transform="translate(50 92) rotate(14) scale(1.15)"/>
+                          <use href="#shelfLeafAg" transform="translate(50 92) rotate(0) scale(.9)"/>
+                        {%- when 'broadleaf' -%}
+                          <use href="#shelfLeafBroad" transform="translate(50 92) rotate(-58) scale(.85)"/>
+                          <use href="#shelfLeafBroad" transform="translate(50 92) rotate(58) scale(.85)"/>
+                          <use href="#shelfLeafBroad" transform="translate(50 92) rotate(-30) scale(1.05)"/>
+                          <use href="#shelfLeafBroad" transform="translate(50 92) rotate(30) scale(1.05)"/>
+                          <use href="#shelfLeafBroad" transform="translate(50 92) rotate(-8) scale(1.2)"/>
+                          <use href="#shelfLeafBroad" transform="translate(52 92) rotate(10) scale(1.1)"/>
+                        {%- when 'lemon' -%}
+                          <path d="M50 92V70M50 80l-12-12M50 78l13-14" stroke="#5a3b1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                          {%- assign pts = '30,60,-40|38,48,-20|50,44,0|62,48,20|70,60,40|26,74,-70|74,74,70|36,66,-30|64,66,30|44,56,-10|56,56,10|50,64,0|40,40,-15|60,40,15|50,32,0|32,52,-50|68,52,50' | split: '|' -%}
+                          {%- for p in pts -%}{%- assign c = p | split: ',' -%}<use href="#shelfLeafSmall" transform="translate({{ c[0] }} {{ c[1] }}) rotate({{ c[2] }}) scale(1.15)"/>{%- endfor -%}
+                          <g fill="#f2d23c" stroke="#d4ad1c" stroke-width=".6"><ellipse cx="34" cy="56" rx="3.2" ry="4.4"/><ellipse cx="58" cy="44" rx="3.2" ry="4.4"/><ellipse cx="66" cy="62" rx="3.2" ry="4.4"/><ellipse cx="44" cy="66" rx="3.2" ry="4.4"/><ellipse cx="52" cy="54" rx="3" ry="4.2"/><ellipse cx="42" cy="44" rx="3" ry="4.2"/><ellipse cx="72" cy="50" rx="3" ry="4.2"/><ellipse cx="28" cy="68" rx="3" ry="4.2"/></g>
+                        {%- when 'climber' -%}
+                          <path d="M50 92V8" stroke="#a7834f" stroke-width="2.4"/>
+                          <path d="M50 88C30 78 30 62 50 56S70 34 50 26 34 12 50 8" stroke="#3f8f33" stroke-width="1.8" fill="none"/>
+                          {%- assign pts = '40,80,-60|60,74,60|36,66,-70|64,60,70|40,50,-60|60,44,60|38,34,-70|62,28,70|42,18,-50|58,12,50|46,70,-20|54,38,20' | split: '|' -%}
+                          {%- for p in pts -%}{%- assign c = p | split: ',' -%}<use href="#shelfLeafSmall" transform="translate({{ c[0] }} {{ c[1] }}) rotate({{ c[2] }}) scale(1.05)"/>{%- endfor -%}
+                          <use href="#shelfFlower" transform="translate(34 72)"/><use href="#shelfFlower" transform="translate(66 64)"/><use href="#shelfFlower" transform="translate(34 46)"/><use href="#shelfFlower" transform="translate(66 36)"/><use href="#shelfFlower" transform="translate(40 22) scale(.85)"/><use href="#shelfFlower" transform="translate(60 16) scale(.8)"/>
+                        {%- when 'pothos' -%}
+                          <use href="#shelfLeafHeart" transform="translate(50 90) rotate(0) scale(1.15)"/>
+                          <use href="#shelfLeafHeart" transform="translate(38 86) rotate(-35) scale(1.1)"/>
+                          <use href="#shelfLeafHeart" transform="translate(62 86) rotate(35) scale(1.1)"/>
+                          <use href="#shelfLeafHeart" transform="translate(44 70) rotate(-15) scale(1.05)"/>
+                          <use href="#shelfLeafHeart" transform="translate(57 68) rotate(18) scale(1)"/>
+                          <use href="#shelfLeafHeart" transform="translate(30 76) rotate(-60) scale(.95)"/>
+                          <use href="#shelfLeafHeart" transform="translate(70 76) rotate(60) scale(.95)"/>
+                          <use href="#shelfLeafHeart" transform="translate(50 58) rotate(0) scale(.95)"/>
+                          <path d="M26 94c-6 6-6 14-2 22" stroke="#3f8f33" stroke-width="1.6" fill="none"/>
+                          <use href="#shelfLeafHeart" transform="translate(24 106) rotate(-160) scale(.7)"/>
+                        {%- when 'lily' -%}
+                          <use href="#shelfLeafLance" transform="translate(50 92) rotate(-48) scale(.8)"/>
+                          <use href="#shelfLeafLance" transform="translate(50 92) rotate(48) scale(.8)"/>
+                          <use href="#shelfLeafLance" transform="translate(50 92) rotate(-24) scale(.95)"/>
+                          <use href="#shelfLeafLance" transform="translate(50 92) rotate(24) scale(.95)"/>
+                          <use href="#shelfLeafLance" transform="translate(50 92) rotate(-6) scale(1.05)"/>
+                          <path d="M50 92 44 30M50 92 60 20M50 92 34 42" stroke="#3f8f33" stroke-width="1.6" fill="none"/>
+                          <use href="#shelfLily" transform="translate(44 28) scale(1.15)"/>
+                          <use href="#shelfLily" transform="translate(61 18) scale(1.25)"/>
+                          <use href="#shelfLily" transform="translate(33 40) scale(1)"/>
+                      {%- endcase -%}
+                    </g>
+                    <rect x="22" y="88" width="56" height="9" rx="3" fill="var(--pot2)"/>
+                    <path d="M25 96h50l-5 30H30Z" fill="var(--pot)"/>
+                    <g stroke="var(--pot2)" stroke-width="1.4" opacity=".55"><path d="M33 98l2 26M41 98l1 26M50 98v26M59 98l-1 26M67 98l-2 26"/></g>
+                    <path d="M25 96h50l-5 30H30Z" fill="url(#shelfPotShade)"/>
+                    <rect x="28" y="124" width="44" height="4" rx="2" fill="var(--pot)"/>
+                  </svg>
+                {%- endif -%}
+              </div>
+            </div>
+            <span class="sbl-shelf__shadow" aria-hidden="true"></span>
+
+            <div class="sbl-shelf__info">
+              <span class="sbl-shelf__icon" aria-hidden="true">
+                {%- case block.settings.icon -%}
+                  {%- when 'people' -%}<svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="6"/><circle cx="12" cy="18" r="4.5"/><circle cx="36" cy="18" r="4.5"/><path d="M14 38c0-6 4.5-11 10-11s10 5 10 11Z"/><path d="M4 36c0-5 3.5-9 8-9 2 0 3.5.6 5 1.6M44 36c0-5-3.5-9-8-9-2 0-3.5.6-5 1.6"/></svg>
+                  {%- when 'truck' -%}<svg viewBox="0 0 48 48"><path d="M4 12h24v20H4ZM28 19h8l6 7v6H28Z"/><circle cx="12" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><path d="M8 18h12M8 23h8"/></svg>
+                  {%- when 'box' -%}<svg viewBox="0 0 48 48"><path d="M8 15 24 7l16 8v18l-16 8-16-8Z"/><path d="M8 15l16 8 16-8M24 23v18"/><path d="M33 36c0-5 3-8 8-8 0 5-3 8-8 8ZM33 36c-1-3-3-5-6-5"/></svg>
+                  {%- when 'hand' -%}<svg viewBox="0 0 48 48"><path d="M4 34h8l8 4h12l10-8c1.5-1.5 0-4-2-3l-8 4H22"/><path d="M12 30l6-3h8c2 0 2 3 0 3h-6"/><path d="M28 22V12M28 16c-5 0-8-3-8-8 5 0 8 3 8 8ZM28 14c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>
+                  {%- when 'house' -%}<svg viewBox="0 0 48 48"><path d="M6 22 24 7l18 15"/><path d="M10 19v21h28V19"/><path d="M24 36c0-6 3-10 9-10 0 6-3 10-9 10ZM24 36c-1-4-4-7-8-7 0 4 3 7 8 7Z"/></svg>
+                  {%- when 'badge' -%}<svg viewBox="0 0 48 48"><circle cx="24" cy="19" r="13"/><path d="M16 29l-4 14 7-3 5 5 3-12M32 29l4 14-7-3"/><path d="M24 25c0-5 2-8 7-9 0 5-2 8-7 9ZM24 25c-1-4-3-6-7-6 0 4 2 6 7 6Z"/></svg>
+                  {%- when 'leaf' -%}<svg viewBox="0 0 48 48"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-30 30Z"/><path d="M10 38 28 20"/></svg>
+                  {%- else -%}<svg viewBox="0 0 48 48"><path d="m24 6 5.5 11.5 12.5 1.7-9 8.8 2.2 12.5L24 34.6 12.8 40.5 15 28l-9-8.8 12.5-1.7Z"/></svg>
+                {%- endcase -%}
+              </span>
+              <span class="sbl-shelf__text">
+                <strong>{{ block.settings.title }}</strong>
+                {%- if block.settings.subtitle != blank -%}<span>{{ block.settings.subtitle }}</span>{%- endif -%}
+              </span>
+            </div>
+          </{{ tag }}>
+        {%- endfor -%}
+        <div class="sbl-shelf__board" aria-hidden="true"><span class="sbl-shelf__board-top"></span><span class="sbl-shelf__board-front"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('.sbl-shelf--{{ section.id }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { root.classList.add('is-in'); io.disconnect(); } });
+      }, { threshold: 0.25 });
+      io.observe(root);
+    } else { root.classList.add('is-in'); }
+    if (reduce || !window.matchMedia('(hover: hover)').matches) return;
+    var raf = 0, tx = 0, ty = 0;
+    root.addEventListener('pointermove', function (ev) {
+      var r = root.getBoundingClientRect();
+      tx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(function () {
+        root.style.setProperty('--mx', tx.toFixed(3));
+        root.style.setProperty('--my', ty.toFixed(3));
+        raf = 0;
+      });
+    });
+    root.addEventListener('pointerleave', function () {
+      root.style.setProperty('--mx', 0);
+      root.style.setProperty('--my', 0);
+    });
+  })();
+</script>
+
+{% style %}
+  .sbl-shelf--{{ section.id }} {
+    --mx: 0; --my: 0;
+    --wall: {{ section.settings.wall_color }};
+    --wood: {{ section.settings.wood_color }};
+    --ink: {{ section.settings.text_color }};
+    --accent: {{ section.settings.accent_color }};
+    position: relative; overflow: hidden;
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    background:
+      radial-gradient(60% 90% at 50% 10%, rgba(255,255,255,.75), transparent 70%),
+      radial-gradient(40% 60% at 0% 100%, rgba(31,81,48,.08), transparent 70%),
+      radial-gradient(40% 60% at 100% 100%, rgba(31,81,48,.08), transparent 70%),
+      var(--wall);
+    color: var(--ink);
+  }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__head { text-align: center; margin: 0 0 10px; padding: 0 20px; }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__title { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 28px); color: var(--ink); }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__viewport { perspective: 1400px; perspective-origin: 50% 30%; }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__scene {
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--my) * -1deg * var(--tilt))) rotateY(calc(var(--mx) * 1.6deg * var(--tilt)));
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__row {
+    position: relative; display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr));
+    align-items: end; padding: 0 clamp(16px, 3vw, 56px) 26px; transform-style: preserve-3d;
+  }
+
+  /* Shelf board */
+  .sbl-shelf--{{ section.id }} .sbl-shelf__board { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; z-index: 0; transform-style: preserve-3d; }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__board-top {
+    position: absolute; left: 0; right: 0; top: 0; height: 22px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--wood) 70%, #fff) 0%, var(--wood) 100%);
+    clip-path: polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%);
+  }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__board-front {
+    position: absolute; left: 0; right: 0; top: 22px; height: 18px;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 38px, rgba(0,0,0,.05) 38px 40px, rgba(0,0,0,0) 40px 97px),
+      linear-gradient(180deg, color-mix(in srgb, var(--wood) 85%, #000) 0%, color-mix(in srgb, var(--wood) 65%, #000) 100%);
+    box-shadow: 0 14px 22px -8px rgba(60,35,15,.45);
+  }
+
+  /* Item */
+  .sbl-shelf--{{ section.id }} .sbl-shelf__item {
+    position: relative; z-index: 1; display: flex; flex-direction: column-reverse; align-items: center; gap: 0; padding: 0 8px;
+    color: inherit; text-decoration: none; transform-style: preserve-3d; cursor: default;
+  }
+  .sbl-shelf--{{ section.id }} a.sbl-shelf__item { cursor: pointer; }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__item:not(:nth-last-child(2))::after {
+    content: ''; position: absolute; right: 0; top: 18%; bottom: 34px; width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(31,81,48,.35) 30%, rgba(31,81,48,.35) 70%, transparent);
+  }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__item:not(:nth-last-child(2))::before {
+    content: ''; position: absolute; right: -6px; top: calc(50% - 20px); width: 12px; height: 18px; z-index: 1;
+    background: var(--ink); opacity: .7;
+    -webkit-mask: radial-gradient(ellipse 60% 100% at 50% 50%, #000 98%, transparent 100%);
+            mask: radial-gradient(ellipse 60% 100% at 50% 50%, #000 98%, transparent 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  }
+
+  .sbl-shelf--{{ section.id }} .sbl-shelf__plant-depth {
+    width: clamp(96px, 8.6vw, 128px); position: relative; z-index: 2; margin: 2px 0 -6px;
+    transform: translate3d(calc(var(--mx) * 8px), calc(var(--my) * 4px), 40px);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__plant {
+    transform-origin: 50% 100%;
+    transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+  }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__svg, .sbl-shelf--{{ section.id }} .sbl-shelf__photo { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 6px rgba(40,30,10,.18)); }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__foliage { transform-box: view-box; transform-origin: 50px 92px; }
+  .sbl-shelf--{{ section.id }}.is-in .sbl-shelf__foliage { animation: sblShelfSway 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); }
+  @keyframes sblShelfSway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+
+  .sbl-shelf--{{ section.id }} .sbl-shelf__shadow {
+    position: absolute; left: calc(50% - 46px); bottom: -14px; width: 92px; height: 10px; z-index: 1;
+    background: radial-gradient(closest-side, rgba(40,25,10,.38), transparent); transition: transform .45s ease, opacity .45s ease;
+  }
+
+  .sbl-shelf--{{ section.id }} .sbl-shelf__info {
+    position: relative; z-index: 3; max-width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+    padding: 10px 14px; margin: 0; border-radius: 14px;
+    transform: translate3d(calc(var(--mx) * 3px), calc(var(--my) * 2px), 10px);
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), background .35s ease, box-shadow .35s ease;
+  }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__icon svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.34,1.56,.64,1), stroke .3s ease; }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__text { display: flex; flex-direction: column; line-height: 1.2; }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__text strong { font-family: var(--font-display); font-weight: 800; font-size: clamp(15px, 1.3vw, 19px); color: var(--ink); white-space: nowrap; }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__text span { white-space: nowrap; font-size: clamp(12px, .95vw, 14px); color: color-mix(in srgb, var(--ink) 80%, #000); margin-top: 2px; }
+
+  /* Hover: plant lifts, info card pops forward */
+  @media (hover: hover) {
+    .sbl-shelf--{{ section.id }} .sbl-shelf__item:hover .sbl-shelf__plant { transform: translateY(-14px) rotate(-3deg) scale(1.08); }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__item:hover .sbl-shelf__shadow { transform: scale(.7); opacity: .55; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__item:hover .sbl-shelf__foliage { animation-duration: 1.4s; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__item:hover .sbl-shelf__info {
+      transform: translate3d(calc(var(--mx) * 3px), -6px, 60px) rotateY(-8deg);
+      background: rgba(255,255,255,.92); box-shadow: 0 18px 30px -12px rgba(31,81,48,.35), 0 0 0 1px rgba(31,81,48,.08);
+    }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__item:hover .sbl-shelf__icon svg { transform: translateY(-2px) scale(1.12) rotate(-6deg); stroke: var(--accent); }
+  }
+
+  /* Entrance: plants drop onto the shelf */
+  .sbl-shelf--{{ section.id }} .sbl-shelf__plant { opacity: 0; transform: translateY(-70px); }
+  .sbl-shelf--{{ section.id }} .sbl-shelf__info { opacity: 0; }
+  .sbl-shelf--{{ section.id }}.is-in .sbl-shelf__plant { animation: sblShelfDrop .9s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * 110ms); }
+  .sbl-shelf--{{ section.id }}.is-in .sbl-shelf__info { opacity: 1; transition: opacity .6s ease calc(var(--i) * 110ms + .3s), transform .45s cubic-bezier(.2,.8,.2,1), background .35s ease, box-shadow .35s ease; }
+  .sbl-shelf--{{ section.id }}.is-in .sbl-shelf__plant { opacity: 1; }
+  @keyframes sblShelfDrop { 0% { opacity: 0; transform: translateY(-70px); } 60% { opacity: 1; transform: translateY(4px) scaleY(.96); } 100% { opacity: 1; transform: none; } }
+  @media (hover: hover) {
+    .sbl-shelf--{{ section.id }}.is-in .sbl-shelf__item:hover .sbl-shelf__plant { animation: none; transform: translateY(-14px) rotate(-3deg) scale(1.08); }
+  }
+
+  @media (max-width: 749px) {
+    .sbl-shelf--{{ section.id }} .sbl-shelf__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__viewport::-webkit-scrollbar { display: none; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__row { grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, 46vw); width: max-content; padding: 0 16px 26px; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__item { scroll-snap-align: center; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__plant-depth { width: 92px; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__text strong, .sbl-shelf--{{ section.id }} .sbl-shelf__text span { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sbl-shelf--{{ section.id }} *, .sbl-shelf--{{ section.id }}.is-in * { animation: none !important; transition: none !important; }
+    .sbl-shelf--{{ section.id }} .sbl-shelf__plant, .sbl-shelf--{{ section.id }} .sbl-shelf__info { opacity: 1; transform: none; }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "3D plant shelf",
+  "tag": "section",
+  "class": "section-sbl-trust-shelf",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (optional)" },
+    { "type": "range", "id": "tilt", "label": "3D tilt strength", "min": 0, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "color", "id": "wall_color", "label": "Wall colour", "default": "#f4ede1" },
+    { "type": "color", "id": "wood_color", "label": "Shelf colour", "default": "#c99563" },
+    { "type": "color", "id": "text_color", "label": "Text and icon colour", "default": "#1f5130" },
+    { "type": "color", "id": "accent_color", "label": "Icon hover colour", "default": "#e0a800" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Shelf item",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Quality Plants," },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Grown with Care" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "leaf", "options": [
+          { "value": "people", "label": "People" }, { "value": "truck", "label": "Delivery truck" }, { "value": "box", "label": "Box" },
+          { "value": "hand", "label": "Hand with sprout" }, { "value": "house", "label": "House" }, { "value": "badge", "label": "Badge" },
+          { "value": "leaf", "label": "Leaf" }, { "value": "star", "label": "Star" } ] },
+        { "type": "select", "id": "plant", "label": "Plant drawing", "default": "broadleaf", "options": [
+          { "value": "aglaonema", "label": "Variegated (Aglaonema)" }, { "value": "broadleaf", "label": "Broad leaf" }, { "value": "lemon", "label": "Lemon bush" },
+          { "value": "climber", "label": "Flowering climber" }, { "value": "pothos", "label": "Money plant" }, { "value": "lily", "label": "Yellow lily" } ] },
+        { "type": "select", "id": "pot", "label": "Pot colour", "default": "green", "options": [
+          { "value": "green", "label": "Green" }, { "value": "yellow", "label": "Yellow" }, { "value": "terracotta", "label": "Terracotta" } ] },
+        { "type": "image_picker", "id": "image", "label": "Plant photo (optional)", "info": "Use a transparent PNG of a potted plant to replace the drawing." },
+        { "type": "url", "id": "link", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "3D plant shelf",
+      "blocks": [
+        { "type": "item", "settings": { "title": "3.5 Lakh+", "subtitle": "Happy Plant Families", "icon": "people", "plant": "aglaonema", "pot": "green" } },
+        { "type": "item", "settings": { "title": "On-Time", "subtitle": "Plant Delivery", "icon": "truck", "plant": "broadleaf", "pot": "yellow" } },
+        { "type": "item", "settings": { "title": "Healthy Plants,", "subtitle": "Carefully Packed", "icon": "box", "plant": "lemon", "pot": "green" } },
+        { "type": "item", "settings": { "title": "Professional", "subtitle": "Garden Services", "icon": "hand", "plant": "climber", "pot": "green" } },
+        { "type": "item", "settings": { "title": "Landscape &", "subtitle": "Green Wall Solutions", "icon": "house", "plant": "pothos", "pot": "yellow" } },
+        { "type": "item", "settings": { "title": "Quality Plants,", "subtitle": "Grown with Care", "icon": "badge", "plant": "lily", "pot": "green" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
