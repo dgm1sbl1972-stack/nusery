@@ -423,6 +423,7 @@
         "ai_gen_block_9681797_KTMUmV",
         "ai_gen_block_8533040_YGgFmW"
       ],
+      "name": "a plant for every space",
       "settings": {}
     },
     "17902281242a4f0ec3": {
@@ -538,6 +539,7 @@
         "ai_gen_block_6964778_XQL7yV",
         "ai_gen_block_02acb7f_XMY4Yd"
       ],
+      "name": "handpicked favourites",
       "settings": {}
     },
     "plant_marquee": {
@@ -733,6 +735,7 @@
       "block_order": [
         "ai_gen_block_08ce174_BP8qRG"
       ],
+      "name": "transform your home",
       "settings": {}
     },
     "services_banner_split": {
@@ -771,11 +774,11 @@
       "block_order": [
         "ai_gen_block_4d8a09d_VdjqYU"
       ],
+      "name": "we dont just growplants we grow spaces",
       "settings": {}
     },
     "our_story": {
       "type": "our-story",
-      "disabled": true,
       "blocks": {
         "stat_1": {
           "type": "stat",
@@ -812,6 +815,7 @@
         "stat_3",
         "stat_4"
       ],
+      "disabled": true,
       "settings": {
         "background": "#fdf6ee",
         "image_1": "shopify://shop_images/IMG_5346-_1.jpg",
@@ -982,6 +986,14 @@
             "story_text": "<p>What started with a simple love for plants has grown into a thriving green ecosystem. Today, SBL Farms brings together plants, gardening expertise and green solutions for homes, businesses and communities — helping people create spaces that are healthier, happier and closer to nature.</p>",
             "text_color": "#1f5130",
             "eyebrow_color": "#09682b",
+            "button_label": "Explore SBL Farms",
+            "button_link": "https://www.sblfarms.com/",
+            "button_new_tab": true,
+            "button_bg": "#ffd60a",
+            "button_text_color": "#14231a",
+            "button_hover_bg": "#1f5130",
+            "button_hover_text_color": "#ffffff",
+            "button_radius": 8,
             "ticker_speed": 45,
             "stat_1_value": "3.5L+",
             "stat_1_label": "Happy Customers",
@@ -999,10 +1011,7 @@
             "stat_7_label": "Garden & Landscape Services",
             "stat_8_value": "Bring nature home",
             "stat_8_label": "Find your next favorite",
-            "stat_color": "#1f5130",
-            "button_label": "Explore SBL Farms",
-            "button_link": "https://www.sblfarms.com/",
-            "button_new_tab": true
+            "stat_color": "#1f5130"
           },
           "blocks": {}
         }
@@ -1010,6 +1019,7 @@
       "block_order": [
         "ai_gen_block_a4764a3_JGREHi"
       ],
+      "name": "our story",
       "settings": {}
     },
     "1790236138b706c727": {
@@ -1048,6 +1058,7 @@
       "block_order": [
         "ai_gen_block_9d8dc44_64YEeB"
       ],
+      "name": "plants in the spotlight",
       "settings": {}
     },
     "179024251235ac3a75": {
@@ -1076,7 +1087,7 @@
             "placeholder_background": "#eef2ec",
             "card_radius": 16,
             "slide_1_name": "Priya R.",
-            "slide_1_text": "Loved the quality of the plants! They arrived fresh, healthy, and were packed really well. The plant looks beautiful in my living room.",
+            "slide_1_text": "Loved the quality of the plants! They arrived fresh, healthy, and were packed really well. The plant looks beautiful in my living room. need image upload size as square box",
             "slide_1_rating": "5",
             "slide_1_profile": "shopify://shop_images/Peperomia_Variegated.png",
             "slide_1_google_logo": "shopify://shop_images/image8-2.jpg",
@@ -1130,6 +1141,7 @@
       "block_order": [
         "ai_gen_block_ba26721_pkr4BH"
       ],
+      "name": "hear it from our customers",
       "settings": {}
     },
     "17901580437110f3d4": {
@@ -1207,6 +1219,7 @@
       "block_order": [
         "ai_gen_block_7988465_EHzXE3"
       ],
+      "name": "why choose sbl",
       "settings": {}
     },
     "179024742622a7c64a": {
@@ -1223,6 +1236,11 @@
             "heading": "Plant Tips Worth Knowing",
             "button_label": "View all articles",
             "button_link": "",
+            "button_color": "#ffd60a",
+            "button_text_color": "#14231a",
+            "button_hover_color": "#1f5130",
+            "button_hover_text_color": "#ffffff",
+            "button_radius": 8,
             "reveal_on_hover": true,
             "desktop_width_percent": 100,
             "box_size": 360,
@@ -1240,6 +1258,7 @@
       "block_order": [
         "ai_gen_block_a12f2e6_NkkwcG"
       ],
+      "name": "plant tips worth knowing",
       "settings": {}
     },
     "1790246288989fe778": {
@@ -1279,6 +1298,7 @@
       "block_order": [
         "ai_gen_block_23a7a22_wCn3DR"
       ],
+      "name": "Got a plant problem",
       "settings": {}
     },
     "faq": {
@@ -1355,6 +1375,33 @@
         "background": "#f8f4ec"
       }
     },
+    "story_strip": {
+      "type": "sbl-story-strip",
+      "settings": {
+        "story_eyebrow": "How your plant reaches you",
+        "story_heading": "From soil to your doorstep",
+        "story_1_title": "Rich compost",
+        "story_1_text": "Garden and kitchen waste turns into nutrient-rich compost.",
+        "story_2_title": "The perfect mix",
+        "story_2_text": "Compost is blended with soil into a light, balanced potting mix.",
+        "story_3_title": "Potted with care",
+        "story_3_text": "Young saplings go into fresh mix and the right pot.",
+        "story_4_title": "Nursery grown",
+        "story_4_text": "Plants grow strong in our nursery with sun, water and expert care.",
+        "story_5_title": "Packed & delivered",
+        "story_5_text": "Hand-packed safely and delivered fresh across Bengaluru.",
+        "story_6_title": "Happy at home",
+        "story_6_text": "Your new green friend settles in, with our care tips by your side.",
+        "background": "#f8f4ec",
+        "heading_color": "#1f5130",
+        "text_color": "#3d4a40",
+        "eyebrow_color": "#2f8a4c",
+        "accent": "#ffd60a",
+        "path_color": "#c9a227",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
     "1790763684301c8e59": {
       "type": "_blocks",
       "blocks": {
@@ -1365,9 +1412,9 @@
             "description": "Explore a world of nature, adventure, animals, agritour, aquarium, rain dance, DJ, Swimming Pool & unforgettable experiences at SBL Farms",
             "button_label": "Explore SBL Farms",
             "button_link": "https://www.sblfarms.com/",
-            "background_image": "shopify://shop_images/22295fe0-9cae-429b-a563-417adf4cd6c6.jpg",
+            "background_image": "shopify://shop_images/199a50dc-7af4-4448-8cf0-18d5d18b5c3d.png",
             "overlay_color": "#0d3a1d",
-            "overlay_opacity": 45,
+            "overlay_opacity": 60,
             "fallback_color": "#1f5130",
             "desktop_width_percent": 100,
             "min_height": 440,
@@ -1387,6 +1434,7 @@
       "block_order": [
         "ai_gen_block_fea221c_4CFF6K"
       ],
+      "name": "think sbl farms is just about plants think again",
       "settings": {}
     },
     "cta_banner": {
@@ -1458,6 +1506,7 @@
         },
         "ai_gen_block_fc7c0d1_FHEhmT": {
           "type": "ai_gen_block_fc7c0d1",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/jmh.png",
             "desktop_width_percent": 100,
@@ -1466,8 +1515,7 @@
             "placeholder_color": "#f4f7dc",
             "placeholder_icon_color": "#5b6660"
           },
-          "blocks": {},
-          "disabled": true
+          "blocks": {}
         }
       },
       "block_order": [
@@ -1475,6 +1523,95 @@
         "ai_gen_block_fc7c0d1_FHEhmT"
       ],
       "settings": {}
+    },
+    "trust_shelf": {
+      "type": "sbl-trust-shelf",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "3.5 Lakh+",
+            "subtitle": "Happy Plant Families",
+            "icon": "people",
+            "plant": "aglaonema",
+            "pot": "green",
+            "link": ""
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "On-Time",
+            "subtitle": "Plant Delivery",
+            "icon": "truck",
+            "plant": "broadleaf",
+            "pot": "yellow",
+            "link": ""
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Healthy Plants,",
+            "subtitle": "Carefully Packed",
+            "icon": "box",
+            "plant": "lemon",
+            "pot": "green",
+            "link": ""
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Professional",
+            "subtitle": "Garden Services",
+            "icon": "hand",
+            "plant": "climber",
+            "pot": "green",
+            "link": ""
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "title": "Landscape &",
+            "subtitle": "Green Wall Solutions",
+            "icon": "house",
+            "plant": "pothos",
+            "pot": "yellow",
+            "link": ""
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "title": "Quality Plants,",
+            "subtitle": "Grown with Care",
+            "icon": "badge",
+            "plant": "lily",
+            "pot": "green",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ],
+      "settings": {
+        "heading": "",
+        "tilt": 3,
+        "padding_top": 28,
+        "padding_bottom": 24,
+        "wall_color": "#f4ede1",
+        "wood_color": "#c99563",
+        "text_color": "#1f5130",
+        "accent_color": "#e0a800"
+      }
     },
     "blocks_RhAKba": {
       "type": "_blocks",
@@ -1571,93 +1708,6 @@
         "ai_gen_block_623c821_JxaGM8"
       ],
       "name": "header section",
-      "settings": {}
-    },
-    "trust_shelf": {
-      "type": "sbl-trust-shelf",
-      "blocks": {
-        "item_1": {
-          "type": "item",
-          "settings": {
-            "title": "3.5 Lakh+",
-            "subtitle": "Happy Plant Families",
-            "icon": "people",
-            "plant": "aglaonema",
-            "pot": "green"
-          }
-        },
-        "item_2": {
-          "type": "item",
-          "settings": {
-            "title": "On-Time",
-            "subtitle": "Plant Delivery",
-            "icon": "truck",
-            "plant": "broadleaf",
-            "pot": "yellow"
-          }
-        },
-        "item_3": {
-          "type": "item",
-          "settings": {
-            "title": "Healthy Plants,",
-            "subtitle": "Carefully Packed",
-            "icon": "box",
-            "plant": "lemon",
-            "pot": "green"
-          }
-        },
-        "item_4": {
-          "type": "item",
-          "settings": {
-            "title": "Professional",
-            "subtitle": "Garden Services",
-            "icon": "hand",
-            "plant": "climber",
-            "pot": "green"
-          }
-        },
-        "item_5": {
-          "type": "item",
-          "settings": {
-            "title": "Landscape &",
-            "subtitle": "Green Wall Solutions",
-            "icon": "house",
-            "plant": "pothos",
-            "pot": "yellow"
-          }
-        },
-        "item_6": {
-          "type": "item",
-          "settings": {
-            "title": "Quality Plants,",
-            "subtitle": "Grown with Care",
-            "icon": "badge",
-            "plant": "lily",
-            "pot": "green"
-          }
-        }
-      },
-      "block_order": [
-        "item_1",
-        "item_2",
-        "item_3",
-        "item_4",
-        "item_5",
-        "item_6"
-      ],
-      "settings": {
-        "heading": "",
-        "tilt": 3,
-        "padding_top": 28,
-        "padding_bottom": 24,
-        "wall_color": "#f4ede1",
-        "wood_color": "#c99563",
-        "text_color": "#1f5130",
-        "accent_color": "#e0a800"
-      }
-    },
-    "story_strip": {
-      "type": "sbl-story-strip",
       "settings": {}
     }
   },
