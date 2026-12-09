@@ -360,9 +360,13 @@
         var c = document.createElement('canvas');
         c.width = Math.round(w * k); c.height = Math.round(h * k);
         c.getContext('2d').drawImage(image, 0, 0, c.width, c.height);
-        c.toBlob(function (blob) { resolve({ blob: blob || file, preview: url }); }, 'image/jpeg', 0.85);
+        c.toBlob(function (blob) {
+          /* Show and use the smaller copy: full-size camera photos (12–200 MP) are too big for many phones. */
+          if (blob) { URL.revokeObjectURL(url); url = URL.createObjectURL(blob); }
+          resolve({ blob: blob || file, preview: url, canvas: c });
+        }, 'image/jpeg', 0.85);
       };
-      image.onerror = function () { resolve({ blob: file, preview: url }); };
+      image.onerror = function () { resolve({ blob: file, preview: url, canvas: null }); };
       image.src = url;
     });
   }
@@ -435,7 +439,7 @@
      not know plant names. */
   var TF_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
   var MODEL_URL = 'https://storage.googleapis.com/teachable-machine-models/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_0.35_224_no_top/model.json';
-  var MATCH_MIN = 0.56, MATCH_BAND = 0.04, CACHE_KEY = 'sblPfLook:v1';
+  var MATCH_MIN = 0.56, MATCH_BAND = 0.04, CACHE_KEY = 'sblPfLook:v2';
   var PROD_BOXES = [[0, 0, 1, 1], [0.15, 0.08, 0.85, 0.78], [0.25, 0.05, 0.75, 0.55]];
   var PHOTO_BOXES = [[0, 0, 1, 1], [0.1, 0.1, 0.9, 0.9]];
   var matchHandle = panel.dataset.match || 'plants';
@@ -466,19 +470,32 @@
       i.src = src;
     });
   }
-  function embed(image, boxes) {
+  function rawEmbed(image, boxes) {
     var tf = window.tf;
     return boxes.map(function (b) {
-      var v = tf.tidy(function () {
+      var f = tf.tidy(function () {
         var t = tf.browser.fromPixels(image).toFloat().expandDims(0);
         var x = tf.image.cropAndResize(t, [[b[1], b[0], b[3], b[2]]], [0], [224, 224]).div(127.5).sub(1);
-        var f = tfModel.predict(x).mean([1, 2]).squeeze();
-        return f.div(f.norm());
+        return tfModel.predict(x).mean([1, 2]).squeeze();
       });
-      var arr = Array.prototype.map.call(v.dataSync(), function (n) { return Math.round(n * 10000) / 10000; });
-      v.dispose();
+      var d = f.dataSync(), s = 0, i;
+      f.dispose();
+      /* Normalise here, not on the phone's GPU: low-precision GPUs can overflow. */
+      for (i = 0; i < d.length; i++) s += d[i] * d[i];
+      s = Math.sqrt(s);
+      if (!(s > 0) || !isFinite(s)) throw new Error('bad embedding');
+      var arr = new Array(d.length);
+      for (i = 0; i < d.length; i++) arr[i] = Math.round(d[i] / s * 10000) / 10000;
       return arr;
     });
+  }
+  /* Use the phone's GPU (WebGL); if it fails or gives bad numbers, switch to the CPU. */
+  function embed(image, boxes) {
+    try { return Promise.resolve(rawEmbed(image, boxes)); } catch (e) {
+      var tf = window.tf;
+      if (!tf || tf.getBackend() === 'cpu') return Promise.reject(e);
+      return tf.setBackend('cpu').then(function () { return rawEmbed(image, boxes); });
+    }
   }
   function readCache() {
     if (embCache) return embCache;
@@ -488,7 +505,7 @@
   function writeCache() {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(embCache)); } catch (e) { /* storage full: skip caching */ }
   }
-  function catalogVectors() {
+  function catalogVectors(onProgress) {
     return collectionProducts(matchHandle, 100).then(function (list) {
       var cache = readCache(), out = [];
       var items = list.filter(function (p) { return p.image; });
@@ -496,12 +513,15 @@
         if (i >= items.length) { writeCache(); return Promise.resolve(out); }
         var p = items[i], src = img(p.image, 320);
         if (cache[src]) { out.push({ product: p, vecs: cache[src] }); return next(i + 1); }
+        if (onProgress) onProgress(i, items.length);
         var local = src.replace(/^(https?:)?\/\/cdn\.shopify\.com\/s\/files\/\d+\/\d+\/\d+\/\d+\//, root + 'cdn/shop/');
-        return loadImage(local).catch(function () { return loadImage(src); }).then(function (image) {
-          var vecs = embed(image, PROD_BOXES);
-          cache[src] = vecs;
-          out.push({ product: p, vecs: vecs });
-        }, function () { /* image could not be read: skip it */ }).then(function () { return next(i + 1); });
+        return loadImage(local).catch(function () { return loadImage(src); })
+          .then(function (image) { return embed(image, PROD_BOXES); })
+          .then(function (vecs) {
+            cache[src] = vecs;
+            out.push({ product: p, vecs: vecs });
+          }, function () { /* image could not be read: skip it */ })
+          .then(function () { return next(i + 1); });
       }
       return next(0);
     });
@@ -513,15 +533,31 @@
     scanShell(preview, '<p class="sbl-pf__msg">' + (firstTime ? 'Getting the plant matcher ready (first time only)…' : 'Comparing with our plants…') + '</p>', true);
     var credit = '<p class="sbl-pf__credit">Matched by photo with our nursery’s plants</p>';
     var askLink = '<p class="sbl-pf__msg"><a href="' + esc(waLink('Hi SBL Nursery, can you tell me which plant this is? I will send a photo.')) + '" target="_blank" rel="noopener">Not sure? Ask our experts on WhatsApp</a></p>';
+    if (!r.canvas) {
+      scanShell(preview, '<p class="sbl-pf__notfound">We could not open this photo. Please take a new photo with the camera, or choose a JPG or PNG picture.</p>' + askLink + againButtons(), false);
+      backView = 'scan';
+      return;
+    }
     loadMatcher()
       .then(function () {
         if (token !== scanToken) return;
         scanShell(preview, '<p class="sbl-pf__msg">Comparing with our plants…</p>', true);
-        return Promise.all([loadImage(preview), catalogVectors()]);
+        var msg = scanView.querySelector('.sbl-pf__msg');
+        return Promise.all([
+          r.canvas ? r.canvas : loadImage(preview),
+          catalogVectors(function (i, n) {
+            if (msg && token === scanToken) msg.textContent = 'Comparing with our plants… ' + Math.round(i * 100 / n) + '%';
+          })
+        ]);
       })
       .then(function (res) {
         if (!res || token !== scanToken) return;
-        var photoVecs = embed(res[0], PHOTO_BOXES);
+        return embed(res[0], PHOTO_BOXES).then(function (photoVecs) { return [photoVecs, res[1]]; });
+      })
+      .then(function (res) {
+        if (!res || token !== scanToken) return;
+        var photoVecs = res[0];
+        if (!res[1].length) throw new Error('no catalogue');
         var scored = res[1].map(function (c) {
           var best = -1;
           photoVecs.forEach(function (a) { c.vecs.forEach(function (b) { var s = cosine(a, b); if (s > best) best = s; }); });
