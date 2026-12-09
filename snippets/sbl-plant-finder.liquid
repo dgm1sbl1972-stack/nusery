@@ -11,6 +11,10 @@
   assign pf_chips = settings.pf_chips | newline_to_br | split: '<br />'
   assign wa_digits = settings.pf_whatsapp | remove: '+' | remove: ' ' | remove: '-'
   assign pf_key = settings.pf_plantnet_key | strip
+  assign pf_match = 'plants'
+  if settings.pf_match_collection != blank
+    assign pf_match = settings.pf_match_collection.handle
+  endif
   assign pf_rec = 'bestsellers'
   if settings.pf_recommend_collection != blank
     assign pf_rec = settings.pf_recommend_collection.handle
@@ -134,7 +138,7 @@
 
 <div class="sbl-pf__backdrop" data-pf-close></div>
 <div class="sbl-pf" id="SblPlantFinder" role="dialog" aria-modal="true" aria-labelledby="SblPlantFinderTitle" data-pf
-  data-search-url="{{ routes.predictive_search_url }}" data-root="{{ routes.root_url }}" data-money-format="{{ shop.money_format | strip_html | escape }}" data-plantnet-key="{{ pf_key | escape }}" data-wa="{{ wa_digits | escape }}" data-recommend="{{ pf_rec | escape }}">
+  data-search-url="{{ routes.predictive_search_url }}" data-root="{{ routes.root_url }}" data-money-format="{{ shop.money_format | strip_html | escape }}" data-plantnet-key="{{ pf_key | escape }}" data-wa="{{ wa_digits | escape }}" data-recommend="{{ pf_rec | escape }}" data-match="{{ pf_match | escape }}">
   <div class="sbl-pf__head">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20c0-6 1-10 7-14-7 0-11 3-11 8 0 3 2 5 4 6z"/><path d="M11 20c-1-4-3-6-6-7"/></svg>
     <div>
@@ -425,6 +429,125 @@
     });
   }
 
+  /* ---------- Look-alike matching (no API key needed) ----------
+     A small image model (MobileNet) runs in the shopper's browser and compares the photo
+     with the product photos of one collection. It finds plants that look alike; it does
+     not know plant names. */
+  var TF_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
+  var MODEL_URL = 'https://storage.googleapis.com/teachable-machine-models/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_0.35_224_no_top/model.json';
+  var MATCH_MIN = 0.56, MATCH_BAND = 0.04, CACHE_KEY = 'sblPfLook:v1';
+  var PROD_BOXES = [[0, 0, 1, 1], [0.15, 0.08, 0.85, 0.78], [0.25, 0.05, 0.75, 0.55]];
+  var PHOTO_BOXES = [[0, 0, 1, 1], [0.1, 0.1, 0.9, 0.9]];
+  var matchHandle = panel.dataset.match || 'plants';
+  var tfModel = null, tfLoading = null, embCache = null;
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function loadMatcher() {
+    if (tfModel) return Promise.resolve(tfModel);
+    if (tfLoading) return tfLoading;
+    tfLoading = (window.tf ? Promise.resolve() : loadScript(TF_URL))
+      .then(function () { return window.tf.loadLayersModel(MODEL_URL); })
+      .then(function (m) { tfModel = m; return m; });
+    tfLoading.catch(function () { tfLoading = null; });
+    return tfLoading;
+  }
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var i = new Image();
+      i.crossOrigin = 'anonymous';
+      i.onload = function () { resolve(i); };
+      i.onerror = reject;
+      i.src = src;
+    });
+  }
+  function embed(image, boxes) {
+    var tf = window.tf;
+    return boxes.map(function (b) {
+      var v = tf.tidy(function () {
+        var t = tf.browser.fromPixels(image).toFloat().expandDims(0);
+        var x = tf.image.cropAndResize(t, [[b[1], b[0], b[3], b[2]]], [0], [224, 224]).div(127.5).sub(1);
+        var f = tfModel.predict(x).mean([1, 2]).squeeze();
+        return f.div(f.norm());
+      });
+      var arr = Array.prototype.map.call(v.dataSync(), function (n) { return Math.round(n * 10000) / 10000; });
+      v.dispose();
+      return arr;
+    });
+  }
+  function readCache() {
+    if (embCache) return embCache;
+    try { embCache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { embCache = {}; }
+    return embCache;
+  }
+  function writeCache() {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(embCache)); } catch (e) { /* storage full: skip caching */ }
+  }
+  function catalogVectors() {
+    return collectionProducts(matchHandle, 100).then(function (list) {
+      var cache = readCache(), out = [];
+      var items = list.filter(function (p) { return p.image; });
+      function next(i) {
+        if (i >= items.length) { writeCache(); return Promise.resolve(out); }
+        var p = items[i], src = img(p.image, 320);
+        if (cache[src]) { out.push({ product: p, vecs: cache[src] }); return next(i + 1); }
+        var local = src.replace(/^(https?:)?\/\/cdn\.shopify\.com\/s\/files\/\d+\/\d+\/\d+\/\d+\//, root + 'cdn/shop/');
+        return loadImage(local).catch(function () { return loadImage(src); }).then(function (image) {
+          var vecs = embed(image, PROD_BOXES);
+          cache[src] = vecs;
+          out.push({ product: p, vecs: vecs });
+        }, function () { /* image could not be read: skip it */ }).then(function () { return next(i + 1); });
+      }
+      return next(0);
+    });
+  }
+  function cosine(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+
+  function lookAlike(r, preview, token) {
+    var firstTime = !tfModel;
+    scanShell(preview, '<p class="sbl-pf__msg">' + (firstTime ? 'Getting the plant matcher ready (first time only)…' : 'Comparing with our plants…') + '</p>', true);
+    var credit = '<p class="sbl-pf__credit">Matched by photo with our nursery’s plants</p>';
+    var askLink = '<p class="sbl-pf__msg"><a href="' + esc(waLink('Hi SBL Nursery, can you tell me which plant this is? I will send a photo.')) + '" target="_blank" rel="noopener">Not sure? Ask our experts on WhatsApp</a></p>';
+    loadMatcher()
+      .then(function () {
+        if (token !== scanToken) return;
+        scanShell(preview, '<p class="sbl-pf__msg">Comparing with our plants…</p>', true);
+        return Promise.all([loadImage(preview), catalogVectors()]);
+      })
+      .then(function (res) {
+        if (!res || token !== scanToken) return;
+        var photoVecs = embed(res[0], PHOTO_BOXES);
+        var scored = res[1].map(function (c) {
+          var best = -1;
+          photoVecs.forEach(function (a) { c.vecs.forEach(function (b) { var s = cosine(a, b); if (s > best) best = s; }); });
+          return { product: c.product, score: best };
+        }).sort(function (a, b) { return b.score - a.score; });
+        var top = scored[0];
+        var matches = top && top.score >= MATCH_MIN ? scored.filter(function (x) { return x.score >= top.score - MATCH_BAND; }).slice(0, 3) : [];
+        if (matches.length) {
+          scanShell(preview, '<p class="sbl-pf__found">✓ ' + (matches.length > 1 ? 'These plants from our nursery look like yours' : 'This plant from our nursery looks like yours') + '</p>' +
+            listHtml(matches.map(function (x) { return x.product; })) + askLink + againButtons() + credit, false);
+          backView = 'scan';
+          return;
+        }
+        return recommended(4).then(function (popular) {
+          if (token !== scanToken) return;
+          scanShell(preview, '<p class="sbl-pf__notfound">Sorry, we don’t have a match for this plant.</p>' +
+            (popular.length ? '<p class="sbl-pf__label">We recommend these plants</p>' + listHtml(popular) : '') + askLink + againButtons(), false);
+          backView = 'scan';
+        });
+      })
+      .catch(function () {
+        if (token !== scanToken) return;
+        scanShell(preview, '<p class="sbl-pf__msg">Photo matching is not available right now. Please try again in a moment.</p>' + askLink + againButtons(), false);
+      });
+  }
+
   function scanShell(preview, inner, scanning) {
     scanView.innerHTML = '<button class="sbl-pf__back" type="button" data-pf-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button>' +
       '<div class="sbl-pf__photo' + (scanning ? ' is-scanning' : '') + '"><img src="' + preview + '" alt="Your plant photo"></div>' + inner;
@@ -463,8 +586,7 @@
       scanShell(preview, '<p class="sbl-pf__msg">Scanning your plant…</p>', true);
       panel.querySelector('[data-pf-body]').scrollTop = 0;
       if (!plantnetKey) {
-        scanShell(preview, '<p class="sbl-pf__msg">Photo scanning is being set up. Meanwhile, send this photo to our experts on WhatsApp and we will tell you which plant it is.</p>' +
-          '<p class="sbl-pf__msg"><a href="' + esc(waLink('Hi SBL Nursery, can you tell me which plant this is? I will send a photo.')) + '" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>' + againButtons(), false);
+        lookAlike(r, preview, token);
         return;
       }
       var fd = new FormData();
