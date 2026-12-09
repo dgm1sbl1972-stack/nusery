@@ -3,6 +3,7 @@
   assign tel = section.settings.phone | remove: ' ' | remove: '-'
 -%}
 <footer class="sbl-footer">
+  {%- if section.settings.show_story -%}{% render 'footer-story', section: section %}{%- endif -%}
   {%- if section.settings.show_newsletter -%}
     <div class="sbl-footer__news">
       <div class="page-width sbl-footer__news-inner">
@@ -201,6 +202,78 @@
   .sbl-footer__pay-icon { width: 38px; height: 24px; display: block; }
   .sbl-footer__legal { display: flex; gap: 18px; flex-wrap: wrap; }
 
+  /* ---------- Story strip ---------- */
+  .sbl-story { position: relative; padding: 56px 0 40px; border-bottom: 1px solid rgba(255,255,255,.12);
+    background: radial-gradient(120% 80% at 50% 0%, rgba(255,214,10,.08), transparent 60%); overflow: hidden; }
+  .sbl-story__head { text-align: center; margin-bottom: 30px; }
+  .sbl-story__eyebrow { margin: 0 0 6px; color: var(--f-accent); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .sbl-story__title { margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); line-height: 1.15; }
+  .sbl-story__track { position: relative; }
+  .sbl-story__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; position: relative; z-index: 1; }
+  .sbl-story__path { position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 72px; height: 0; border-top: 3px dashed rgba(255,214,10,.45); z-index: 0; }
+  .sbl-story__traveller { position: absolute; top: -15px; left: 0; width: 28px; height: 28px; margin-left: -14px; opacity: 0; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+  .sbl-story__traveller svg { width: 100%; height: 100%; display: block; }
+  .sbl-story.is-playing .sbl-story__traveller { animation: sblTravel 12s linear infinite; }
+  @keyframes sblTravel { 0% { left: 0; opacity: 0; transform: rotate(0); } 4% { opacity: 1; } 83.3% { left: 100%; opacity: 1; transform: rotate(360deg); } 92%, 100% { left: 100%; opacity: 0; transform: rotate(360deg); } }
+
+  .sbl-story__step { text-align: center; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 120ms); }
+  .sbl-story.is-visible .sbl-story__step { opacity: 1; transform: none; }
+  .sbl-story__stage { position: relative; width: 144px; height: 144px; margin: 0 auto 12px; perspective: 600px; }
+  .sbl-story__art { width: 100%; height: 100%; display: block; overflow: visible; transform-style: preserve-3d; transition: transform .35s ease, filter .35s ease;
+    filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)); }
+  .sbl-story__step:hover .sbl-story__art { transform: translateY(-8px) rotateX(10deg) scale(1.06); filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)); }
+  .sbl-story.is-playing .sbl-story__art { animation: sblActive 12s ease-in-out infinite; animation-delay: calc(var(--i) * 2s); }
+  @keyframes sblActive { 0%, 17%, 100% { transform: none; } 4%, 12% { transform: translateY(-8px) scale(1.07); filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)) drop-shadow(0 0 14px rgba(255,214,10,.45)); } }
+  .sbl-story__num { position: absolute; top: 2px; left: 6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--f-accent); color: #14231a; font-size: 13px; font-weight: 800; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+  .sbl-story__step-title { margin: 0 0 4px; color: #fff; font-family: var(--font-display); font-size: 16px; line-height: 1.25; }
+  .sbl-story__step-text { margin: 0 auto; max-width: 190px; font-size: 13px; line-height: 1.5; opacity: .82; }
+
+  /* Illustration micro-animations (run only while the strip is on screen) */
+  .sbl-story__art g, .sbl-story__art path, .sbl-story__art circle { transform-box: fill-box; }
+  .sbl-story.is-playing .a-steam path { animation: sblSteam 2.4s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes sblSteam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+  .sbl-story.is-playing .a-wiggle { animation: sblWiggle 1.6s ease-in-out infinite; transform-origin: center; }
+  @keyframes sblWiggle { 50% { transform: translateX(3px) scaleX(.9); } }
+  .sbl-story.is-playing .a-stir { animation: sblStir 2.2s ease-in-out infinite; transform-origin: 50% 85%; }
+  @keyframes sblStir { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } }
+  .sbl-story.is-playing .a-bob { animation: sblBob 1.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes sblBob { 50% { transform: translateY(-5px); } }
+  .sbl-story.is-playing .a-sprout { animation: sblSprout 4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes sblSprout { 0% { transform: scale(.2); opacity: .2; } 35%, 85% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  .sbl-story.is-playing .a-fall circle { animation: sblFall 1.5s ease-in infinite; animation-delay: var(--d); }
+  @keyframes sblFall { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-14px, 30px); } }
+  .sbl-story.is-playing .a-sway { animation: sblSway 3s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes sblSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  .sbl-story.is-playing .a-spin-slow { animation: sblSpin 14s linear infinite; transform-box: view-box; }
+  .sbl-story.is-playing .a-spin { animation: sblSpin .9s linear infinite; transform-box: view-box; }
+  @keyframes sblSpin { to { transform: rotate(360deg); } }
+  .sbl-story.is-playing .a-drop path { animation: sblDrop 1.6s ease-in infinite; animation-delay: var(--d); }
+  @keyframes sblDrop { 0% { opacity: 0; transform: translateY(-6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(22px); } }
+  .sbl-story.is-playing .a-ride { animation: sblRide .5s ease-in-out infinite alternate; }
+  @keyframes sblRide { to { transform: translateY(-2px); } }
+  .sbl-story.is-playing .a-speed path { animation: sblSpeed 1s linear infinite; animation-delay: var(--d); }
+  @keyframes sblSpeed { 0% { opacity: 0; transform: translateX(10px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateX(-10px); } }
+  .sbl-story.is-playing .a-pulse { animation: sblPulse 1.4s ease-in-out infinite; transform-box: view-box; }
+  @keyframes sblPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+  @media (max-width: 989px) {
+    .sbl-story__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+    .sbl-story__path { display: none; }
+  }
+  @media (max-width: 749px) {
+    .sbl-story { padding: 40px 0 28px; }
+    .sbl-story__track { margin: 0 -24px; }
+    .sbl-story__steps { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 12px; scrollbar-width: none; }
+    .sbl-story__steps::-webkit-scrollbar { display: none; }
+    .sbl-story__step { flex: 0 0 62%; scroll-snap-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px 14px; }
+    .sbl-story__stage { width: 108px; height: 108px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sbl-story *, .sbl-story.is-playing * { animation: none !important; transition: none !important; }
+    .sbl-story__step { opacity: 1; transform: none; }
+    .sbl-story__traveller { display: none; }
+  }
+
   @media (max-width: 989px) {
     .sbl-footer__grid { grid-template-columns: repeat(2, 1fr); }
     .sbl-footer__brand { grid-column: 1 / -1; }
@@ -226,6 +299,22 @@
   "name": "Footer",
   "class": "section-footer",
   "settings": [
+    { "type": "header", "content": "Story strip" },
+    { "type": "checkbox", "id": "show_story", "label": "Show 'soil to doorstep' story", "default": true },
+    { "type": "text", "id": "story_eyebrow", "label": "Eyebrow", "default": "How your plant reaches you" },
+    { "type": "text", "id": "story_heading", "label": "Heading", "default": "From soil to your doorstep" },
+    { "type": "text", "id": "story_1_title", "label": "Step 1 title", "default": "Rich compost" },
+    { "type": "text", "id": "story_1_text", "label": "Step 1 text", "default": "Garden and kitchen waste turns into nutrient-rich compost." },
+    { "type": "text", "id": "story_2_title", "label": "Step 2 title", "default": "The perfect mix" },
+    { "type": "text", "id": "story_2_text", "label": "Step 2 text", "default": "Compost is blended with soil into a light, balanced potting mix." },
+    { "type": "text", "id": "story_3_title", "label": "Step 3 title", "default": "Potted with care" },
+    { "type": "text", "id": "story_3_text", "label": "Step 3 text", "default": "Young saplings go into fresh mix and the right pot." },
+    { "type": "text", "id": "story_4_title", "label": "Step 4 title", "default": "Nursery grown" },
+    { "type": "text", "id": "story_4_text", "label": "Step 4 text", "default": "Plants grow strong in our nursery with sun, water and expert care." },
+    { "type": "text", "id": "story_5_title", "label": "Step 5 title", "default": "Packed & delivered" },
+    { "type": "text", "id": "story_5_text", "label": "Step 5 text", "default": "Hand-packed safely and delivered fresh across Bengaluru." },
+    { "type": "text", "id": "story_6_title", "label": "Step 6 title", "default": "Happy at home" },
+    { "type": "text", "id": "story_6_text", "label": "Step 6 text", "default": "Your new green friend settles in, with our care tips by your side." },
     { "type": "header", "content": "Newsletter" },
     { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
     { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Join our green community" },
@@ -233,7 +322,7 @@
     { "type": "text", "id": "newsletter_button", "label": "Button label", "default": "Subscribe" },
     { "type": "header", "content": "Brand" },
     { "type": "image_picker", "id": "logo", "label": "Logo" },
-    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 30, "max": 160, "step": 5, "unit": "px", "default": 56 },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 30, "max": 160, "step": 5, "unit": "px", "default": 55 },
     { "type": "text", "id": "brand_name", "label": "Brand name", "default": "SBL Nursery" },
     { "type": "text", "id": "tagline", "label": "Tagline", "default": "Nursery & Garden Store" },
     { "type": "richtext", "id": "about", "label": "Short description", "default": "<p>Healthy, nursery-grown plants, pots and garden essentials, delivered fresh across Bengaluru.</p>" },

@@ -1,0 +1,157 @@
+{%- comment -%}
+  Animated "soil to doorstep" story strip shown at the top of the footer.
+  Rendered from sections/footer.liquid; all text comes from the footer's section settings.
+{%- endcomment -%}
+<div class="sbl-story" data-sbl-story>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="sblPlatTop" cx="50%" cy="40%" r="60%">
+        <stop offset="0" stop-color="#7cc04b"/><stop offset="1" stop-color="#3f8a3a"/>
+      </radialGradient>
+      <linearGradient id="sblPot" x1="0" x2="1"><stop offset="0" stop-color="#d77a49"/><stop offset="1" stop-color="#a24f28"/></linearGradient>
+      <linearGradient id="sblSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset="1" stop-color="#4a2c17"/></linearGradient>
+      <symbol id="sblPlat" viewBox="0 0 120 120">
+        <ellipse cx="60" cy="106" rx="44" ry="7" fill="rgba(0,0,0,.28)"/>
+        <ellipse cx="60" cy="100" rx="46" ry="12" fill="#2d6a34"/>
+        <ellipse cx="60" cy="96" rx="46" ry="12" fill="url(#sblPlatTop)"/>
+        <path d="M22 93q3-5 6 0M90 92q3-5 6 0M40 100q2-4 4 0M76 101q2-4 4 0" stroke="#a6d97a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="page-width">
+    <div class="sbl-story__head">
+      {%- if section.settings.story_eyebrow != blank -%}<p class="sbl-story__eyebrow">{{ section.settings.story_eyebrow }}</p>{%- endif -%}
+      <h2 class="sbl-story__title">{{ section.settings.story_heading }}</h2>
+    </div>
+
+    <div class="sbl-story__track">
+      <div class="sbl-story__path" aria-hidden="true">
+        <span class="sbl-story__traveller">
+          <svg viewBox="0 0 24 24"><path d="M12 21c0-8 3-14 9-16-1 7-4 13-9 16Z" fill="#9be15d"/><path d="M12 21c0-6-3-10-8-11 0 6 3 10 8 11Z" fill="#5fb442"/><path d="M12 21V11" stroke="#2d6a34" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+      </div>
+
+      <ol class="sbl-story__steps">
+        {%- for i in (1..6) -%}
+          {%- assign t_key = 'story_' | append: i | append: '_title' -%}
+          {%- assign d_key = 'story_' | append: i | append: '_text' -%}
+          {%- assign step_index = i | minus: 1 -%}
+          <li class="sbl-story__step" style="--i: {{ step_index }}">
+            <div class="sbl-story__stage">
+              <svg class="sbl-story__art" viewBox="0 0 120 120" role="img" aria-label="{{ section.settings[t_key] | escape }}">
+                <use href="#sblPlat"/>
+                {%- case i -%}
+                  {%- when 1 -%}
+                    {%- comment -%} Compost heap {%- endcomment -%}
+                    <g class="a-steam" stroke="rgba(255,255,255,.75)" stroke-width="2.2" fill="none" stroke-linecap="round">
+                      <path d="M48 48q-4-6 0-12t0-12" style="--d:0s"/>
+                      <path d="M60 44q-4-6 0-12t0-12" style="--d:.6s"/>
+                      <path d="M72 48q-4-6 0-12t0-12" style="--d:1.2s"/>
+                    </g>
+                    <path d="M22 96Q30 58 60 54q30 4 38 42Z" fill="url(#sblSoil)"/>
+                    <path d="M30 96q8-26 30-30 22 4 30 30Z" fill="#6b4226" opacity=".55"/>
+                    <circle cx="44" cy="78" r="3" fill="#3b2312"/><circle cx="70" cy="70" r="2.4" fill="#3b2312"/><circle cx="58" cy="86" r="2.6" fill="#3b2312"/><circle cx="80" cy="84" r="2" fill="#3b2312"/>
+                    <ellipse cx="50" cy="64" rx="6" ry="2.6" transform="rotate(-25 50 64)" fill="#7cc04b"/>
+                    <ellipse cx="74" cy="62" rx="5" ry="2.2" transform="rotate(30 74 62)" fill="#e0a43a"/>
+                    <path d="M62 58q6-4 10 1" stroke="#ffd60a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path class="a-wiggle" d="M36 90q4-5 8 0t8 0" stroke="#f29aa8" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  {%- when 2 -%}
+                    {%- comment -%} Mixing tub with trowel {%- endcomment -%}
+                    <g class="a-bob" style="--d:.2s"><circle cx="38" cy="50" r="2" fill="#f8f4ec"/><circle cx="84" cy="46" r="1.8" fill="#c9a27a"/><circle cx="74" cy="38" r="1.6" fill="#f8f4ec"/></g>
+                    <path d="M30 70h60l-8 26H38Z" fill="#6f8f5a"/>
+                    <path d="M30 70h60l-2 6H32Z" fill="#5a774a"/>
+                    <rect x="26" y="63" width="68" height="9" rx="4.5" fill="#9cbf7c"/>
+                    <ellipse cx="60" cy="66" rx="31" ry="5" fill="url(#sblSoil)"/>
+                    <circle cx="48" cy="66" r="1.4" fill="#f8f4ec"/><circle cx="66" cy="65" r="1.2" fill="#f8f4ec"/><circle cx="74" cy="67" r="1.3" fill="#d9a86c"/><circle cx="56" cy="67" r="1.1" fill="#d9a86c"/>
+                    <g class="a-stir">
+                      <path d="M60 66 74 34" stroke="#ffd60a" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M74 34 79 22" stroke="#1f5130" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M54 72q-2-10 6-10t6 10q-6 4-12 0Z" fill="#cfd8dc"/>
+                    </g>
+                  {%- when 3 -%}
+                    {%- comment -%} Terracotta pot with sprouting seedling {%- endcomment -%}
+                    <g class="a-sprout">
+                      <path d="M60 62V38" stroke="#4f9a35" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M60 46c-12 0-16-8-16-14 10 0 16 6 16 14Z" fill="#7cc04b"/>
+                      <path d="M60 40c10-2 16-10 16-16-10 0-16 7-16 16Z" fill="#9be15d"/>
+                    </g>
+                    <rect x="32" y="58" width="56" height="11" rx="3" fill="#c8693b"/>
+                    <ellipse cx="60" cy="59" rx="25" ry="4" fill="#4a2c17"/>
+                    <path d="M36 69h48l-7 27H43Z" fill="url(#sblPot)"/>
+                    <path d="M44 76h32" stroke="#e08a5c" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+                    <g class="a-fall" fill="#6b4226"><circle cx="78" cy="30" r="1.8" style="--d:0s"/><circle cx="82" cy="26" r="1.4" style="--d:.5s"/><circle cx="76" cy="22" r="1.6" style="--d:1s"/></g>
+                  {%- when 4 -%}
+                    {%- comment -%} Growing plant with sun and water drops {%- endcomment -%}
+                    <g class="a-spin-slow" style="transform-origin:94px 24px">
+                      <circle cx="94" cy="24" r="8" fill="#ffd60a"/>
+                      <g stroke="#ffd60a" stroke-width="2" stroke-linecap="round"><path d="M94 10v-4M94 42v-4M80 24h-4M112 24h-4M84 14l-3-3M104 34l3 3M104 14l3-3M84 34l-3 3"/></g>
+                    </g>
+                    <g class="a-drop" fill="#7fd3ff"><path d="M30 30q3 5 0 7-3-2 0-7Z" style="--d:0s"/><path d="M38 22q3 5 0 7-3-2 0-7Z" style="--d:.7s"/></g>
+                    <g class="a-sway">
+                      <path d="M60 70V34" stroke="#3f8a3a" stroke-width="3.5" stroke-linecap="round"/>
+                      <path d="M60 58c-16 2-24-8-24-16 14-2 22 6 24 16Z" fill="#5fb442"/>
+                      <path d="M60 50c16-2 22-12 22-20-14 0-22 9-22 20Z" fill="#7cc04b"/>
+                      <path d="M60 40c-10-2-14-10-13-16 9 1 14 8 13 16Z" fill="#9be15d"/>
+                      <path d="M60 64c12 2 18-4 20-10-10-2-18 2-20 10Z" fill="#4f9a35"/>
+                    </g>
+                    <rect x="38" y="68" width="44" height="9" rx="3" fill="#c8693b"/>
+                    <path d="M41 77h38l-6 19H47Z" fill="url(#sblPot)"/>
+                  {%- when 5 -%}
+                    {%- comment -%} Delivery scooter with a packed plant box {%- endcomment -%}
+                    <g class="a-speed" stroke="rgba(255,255,255,.7)" stroke-width="2.4" stroke-linecap="round"><path d="M8 70h14" style="--d:0s"/><path d="M4 80h18" style="--d:.3s"/><path d="M10 90h12" style="--d:.6s"/></g>
+                    <g class="a-ride">
+                      <path d="M66 52c-4-8 0-16 6-18 2 8-2 14-6 18Z" fill="#7cc04b"/>
+                      <path d="M64 52c-8-4-10-12-6-16 6 4 8 10 6 16Z" fill="#5fb442"/>
+                      <path d="M44 52h30l4 4H48Z" fill="#e8bf86"/>
+                      <rect x="44" y="56" width="30" height="22" rx="2" fill="#d9a86c"/>
+                      <path d="M74 56l6-4v22l-6 4Z" fill="#b8864d"/>
+                      <rect x="56" y="56" width="6" height="22" fill="#ffd60a" opacity=".9"/>
+                      <path d="M40 80h50q4 0 4-4V70" stroke="#ffd60a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M94 72 88 44h8" stroke="#1f5130" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <g class="a-spin" style="transform-origin:40px 88px"><circle cx="40" cy="88" r="9" fill="#17231b"/><circle cx="40" cy="88" r="3.5" fill="#ffd60a"/><path d="M40 80v16M32 88h16" stroke="#3b4b40" stroke-width="1.5"/></g>
+                      <g class="a-spin" style="transform-origin:90px 88px"><circle cx="90" cy="88" r="9" fill="#17231b"/><circle cx="90" cy="88" r="3.5" fill="#ffd60a"/><path d="M90 80v16M82 88h16" stroke="#3b4b40" stroke-width="1.5"/></g>
+                    </g>
+                  {%- when 6 -%}
+                    {%- comment -%} Happy home with the plant in the window {%- endcomment -%}
+                    <g class="a-pulse" style="transform-origin:60px 22px"><path d="M60 30c-10-7-12-12-8-15 3-2 6 0 8 3 2-3 5-5 8-3 4 3 2 8-8 15Z" fill="#ff6b6b"/></g>
+                    <path d="M26 62 60 36l34 26" fill="#c8693b"/>
+                    <path d="M24 64 60 36l36 28" stroke="#a24f28" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="34" y="60" width="52" height="36" fill="#f8f4ec"/>
+                    <rect x="34" y="60" width="52" height="5" fill="#e6dccb"/>
+                    <rect x="66" y="74" width="12" height="22" rx="2" fill="#1f5130"/>
+                    <circle cx="75" cy="86" r="1.2" fill="#ffd60a"/>
+                    <rect x="40" y="70" width="18" height="15" rx="2" fill="#bfe3f5"/>
+                    <g class="a-sway" style="transform-origin:49px 82px">
+                      <path d="M49 82v-8" stroke="#3f8a3a" stroke-width="2"/>
+                      <path d="M49 77c-5 0-7-4-7-6 5 0 7 3 7 6Z" fill="#5fb442"/><path d="M49 75c4-1 6-4 6-6-4 0-6 3-6 6Z" fill="#7cc04b"/>
+                    </g>
+                    <rect x="44" y="81" width="10" height="4" rx="1" fill="#c8693b"/>
+                {%- endcase -%}
+              </svg>
+              <span class="sbl-story__num" aria-hidden="true">{{ i }}</span>
+            </div>
+            <h3 class="sbl-story__step-title">{{ section.settings[t_key] }}</h3>
+            {%- if section.settings[d_key] != blank -%}<p class="sbl-story__step-text">{{ section.settings[d_key] }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var el = document.querySelector('[data-sbl-story]');
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = '1';
+    if (!('IntersectionObserver' in window)) { el.classList.add('is-visible'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        el.classList.toggle('is-playing', e.isIntersecting);
+        if (e.isIntersecting) el.classList.add('is-visible');
+      });
+    }, { threshold: 0.2 });
+    io.observe(el);
+  })();
+</script>
