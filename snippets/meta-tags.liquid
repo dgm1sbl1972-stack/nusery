@@ -110,7 +110,8 @@
 
 {%- liquid
   assign same_as = ''
-  for key in 'social_facebook,social_instagram,social_youtube,social_linkedin' | split: ','
+  assign social_keys = 'social_facebook,social_instagram,social_youtube,social_linkedin' | split: ','
+  for key in social_keys
     if settings[key] != blank
       assign same_as = same_as | append: settings[key] | append: '|'
     endif
