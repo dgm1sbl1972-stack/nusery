@@ -434,6 +434,8 @@
       '<button class="sbl-pf__btn sbl-pf__btn--ghost" type="button" data-pf-upload>Upload photo</button></div>';
   }
 
+  var pendingPhoto = null, lastSource = 'camera';
+  /* Step 1: show the photo with Submit / Retake. */
   function scan(file) {
     if (!file) return;
     var token = ++scanToken;
@@ -441,6 +443,22 @@
     show('scan');
     resize(file).then(function (r) {
       if (token !== scanToken) return;
+      pendingPhoto = r;
+      scanShell(r.preview, '<p class="sbl-pf__msg">Is the leaf or flower clear in this photo? Tap Submit to find your plant.</p>' +
+        '<div class="sbl-pf__again"><button class="sbl-pf__btn sbl-pf__btn--primary" type="button" data-pf-submit>Submit</button>' +
+        '<button class="sbl-pf__btn sbl-pf__btn--ghost" type="button" data-pf-retake>Retake</button></div>', false);
+      panel.querySelector('[data-pf-body]').scrollTop = 0;
+      var s = scanView.querySelector('[data-pf-submit]');
+      if (s) s.focus();
+    });
+  }
+  /* Step 2: identify the plant and show our products. */
+  function identify() {
+    var photo = pendingPhoto;
+    if (!photo) return;
+    var token = ++scanToken;
+    backView = 'home';
+    Promise.resolve(photo).then(function (r) {
       var preview = r.preview;
       scanShell(preview, '<p class="sbl-pf__msg">Scanning your plant…</p>', true);
       panel.querySelector('[data-pf-body]').scrollTop = 0;
@@ -574,7 +592,7 @@
     if (e.key === 'Escape' && panel.classList.contains('is-open')) close();
   });
   [fileCamera, fileUpload].forEach(function (f) {
-    f.addEventListener('change', function () { var file = f.files && f.files[0]; f.value = ''; scan(file); });
+    f.addEventListener('change', function () { var file = f.files && f.files[0]; f.value = ''; lastSource = f === fileUpload ? 'upload' : 'camera'; scan(file); });
   });
   if (input) {
     input.addEventListener('input', function () {
@@ -587,6 +605,8 @@
     });
   }
   panel.addEventListener('click', function (e) {
+    if (e.target.closest('[data-pf-submit]')) { identify(); return; }
+    if (e.target.closest('[data-pf-retake]')) { (lastSource === 'upload' ? fileUpload : fileCamera).click(); return; }
     if (e.target.closest('[data-pf-camera]')) { fileCamera.click(); return; }
     if (e.target.closest('[data-pf-upload]')) { fileUpload.click(); return; }
     var chip = e.target.closest('[data-pf-chip]');
