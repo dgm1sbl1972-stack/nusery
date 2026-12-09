@@ -8,10 +8,6 @@
 {%- if settings.pf_show -%}
 {%- liquid
   assign pf_title = settings.pf_title | default: 'Plant Finder'
-  assign pf_popular = collections[settings.pf_popular_collection]
-  if pf_popular == blank or pf_popular.products_count == 0
-    assign pf_popular = collections['bestsellers']
-  endif
   assign pf_chips = settings.pf_chips | newline_to_br | split: '<br />'
   assign wa_digits = settings.pf_whatsapp | remove: '+' | remove: ' ' | remove: '-'
   assign pf_key = settings.pf_plantnet_key | strip
@@ -90,6 +86,10 @@
   .sbl-pf__scan-btn svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .sbl-pf__scan-btn--primary { background: #ffd60a; border: 1.5px solid #ffd60a; color: #0d3a1d; }
   .sbl-pf__scan-btn:hover, .sbl-pf__scan-btn:focus-visible { background: #1f5130; border-color: #1f5130; color: #fff; transform: translateY(-1px); outline: none; }
+  .sbl-pf__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .sbl-pf__steps li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid #e6ebe2; border-radius: 14px; background: #fff; font-size: 13px; line-height: 1.45; color: #5b6660; }
+  .sbl-pf__steps strong { display: block; margin-bottom: 2px; font-size: 14px; color: #0d3a1d; }
+  .sbl-pf__step-num { flex: 0 0 28px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ffd60a; color: #0d3a1d; font-weight: 800; font-size: 14px; }
   .sbl-pf__file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .sbl-pf__photo { position: relative; margin: 4px 0 12px; border-radius: 14px; overflow: hidden; background: #f4f7dc; }
   .sbl-pf__photo img { display: block; width: 100%; max-height: 220px; object-fit: cover; }
@@ -178,24 +178,12 @@
 
   <div class="sbl-pf__body" data-pf-body aria-live="polite">
     <div data-pf-home>
-      {%- if pf_popular != blank and pf_popular.products_count > 0 -%}
-        <p class="sbl-pf__label">{{ settings.pf_popular_heading | default: 'Popular plants' | escape }}</p>
-        <ul class="sbl-pf__list">
-          {%- for p in pf_popular.products limit: 6 -%}
-            <li>
-              <button class="sbl-pf__item" type="button" data-pf-product="{{ p.handle }}">
-                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}{%- else -%}<span class="sbl-pf__thumb"></span>{%- endif -%}
-                <span class="sbl-pf__item-text">
-                  <span class="sbl-pf__item-title">{{ p.title | escape }}</span>
-                  <span class="sbl-pf__item-desc">{{ p.description | strip_html | truncate: 90 | escape }}</span>
-                  <span class="sbl-pf__item-price">{{ p.price | money }}</span>
-                </span>
-                <svg class="sbl-pf__item-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-              </button>
-            </li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
+      <p class="sbl-pf__label">How to use</p>
+      <ol class="sbl-pf__steps">
+        <li><span class="sbl-pf__step-num">1</span><span><strong>Take or upload a photo</strong>Tap “Take a photo” to open your camera, or “Upload a photo” to pick one from your gallery. Allow camera access if your phone asks.</span></li>
+        <li><span class="sbl-pf__step-num">2</span><span><strong>Keep it close and clear</strong>Fill the photo with one leaf or flower, in good daylight, with no other plants behind it.</span></li>
+        <li><span class="sbl-pf__step-num">3</span><span><strong>See your plant</strong>We show the plant’s name and the matching plants from our nursery, ready to add to your cart.</span></li>
+      </ol>
     </div>
     <div data-pf-scan hidden></div>
     <div data-pf-results hidden></div>

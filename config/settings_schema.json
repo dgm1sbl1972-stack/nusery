@@ -66,8 +66,6 @@
       { "type": "text", "id": "pf_intro", "label": "Panel subtitle", "default": "Search our plants and pots" },
       { "type": "text", "id": "pf_placeholder", "label": "Search placeholder", "default": "Type a plant name, e.g. jade" },
       { "type": "textarea", "id": "pf_chips", "label": "Quick search buttons", "default": "Indoor|indoor\nFlowering|flowering\nSucculents|succulent\nCreepers|creeper\nHerbs|herb\nOutdoor|outdoor\nPots|pot", "info": "One per line: Label|search words. Example: Low light|low light" },
-      { "type": "collection", "id": "pf_popular_collection", "label": "Popular plants shown first", "info": "Leave empty to use Bestsellers" },
-      { "type": "text", "id": "pf_popular_heading", "label": "Popular plants heading", "default": "Popular plants" },
       { "type": "text", "id": "pf_whatsapp", "label": "WhatsApp number for 'Ask us'", "default": "919900001972", "info": "With country code. Leave empty to hide the WhatsApp help line." }
     ]
   }
