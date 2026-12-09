@@ -521,7 +521,7 @@
             "mobile_padding": 24,
             "content_width": 1200,
             "card_background": "#fffdf8",
-            "text_color": "#09682b",
+            "text_color": "#0D3A1D",
             "title_color": "#14231a",
             "muted_color": "#5b6660",
             "control_background": "#fffdf8",
@@ -1144,22 +1144,6 @@
       "name": "hear it from our customers",
       "settings": {}
     },
-    "17901580437110f3d4": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_50494ca_Ajn3nK": {
-          "type": "ai_gen_block_50494ca",
-          "settings": {
-            "desktop_width_percent": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_50494ca_Ajn3nK"
-      ],
-      "settings": {}
-    },
     "17902419438e913f8a": {
       "type": "_blocks",
       "blocks": {
@@ -1726,7 +1710,6 @@
     "1790749449ca91a0b9",
     "1790236138b706c727",
     "179024251235ac3a75",
-    "17901580437110f3d4",
     "17902419438e913f8a",
     "179024742622a7c64a",
     "1790246288989fe778",
