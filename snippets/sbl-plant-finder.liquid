@@ -513,7 +513,7 @@
             list.slice(1, 3).forEach(function (x) { exactQueries(x).slice(0, 2).forEach(function (q) { simQ.push(q); }); });
             return findProducts(simQ, 4).then(function (similar) {
               if (token !== scanToken) return;
-              var sorry = '<p class="sbl-pf__notfound">Sorry, we don’t have ' + esc(name) + ' right now.</p>';
+              var sorry = '<p class="sbl-pf__notfound">Sorry, we don’t have a match for this plant.</p>';
               if (similar.length) {
                 scanShell(preview, matchHtml + sorry + '<p class="sbl-pf__label">Similar plants you may like</p>' + listHtml(similar) + askLink + againButtons() + credit, false);
                 backView = 'scan';
