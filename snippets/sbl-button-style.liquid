@@ -1,0 +1,111 @@
+{%- comment -%}
+  One button style for the homepage, matching the header "Visit SBL Farms" button:
+  yellow pill, dark green text; on hover dark green with white text and a small lift.
+  Rendered from layout/theme.liquid on the homepage only.
+{%- endcomment -%}
+<style>
+  body.template-index {
+    --sbl-btn-bg: #ffd60a;
+    --sbl-btn-text: #0d3a1d;
+    --sbl-btn-hover-bg: #1f5130;
+    --sbl-btn-hover-text: #ffffff;
+    --sbl-btn-shadow: 0 2px 8px rgba(13, 58, 29, .12);
+    --sbl-btn-shadow-hover: 0 6px 14px rgba(13, 58, 29, .2);
+  }
+
+  /* Main call-to-action buttons */
+  body.template-index [class^="ai-hero-slider-"][class$="__button"],
+  body.template-index [class^="ai-services-banner-"][class$="__link"],
+  body.template-index [class^="ai-story__btn-"],
+  body.template-index [class^="ai-square-blog-boxes-"][class$="__button"],
+  body.template-index [class^="plant-care-help__link-"],
+  body.template-index [class^="ai-farm-feature-"][class$="__button"],
+  body.template-index [class^="ai-plant-finder-"][class$="__button"],
+  body.template-index [class^="ai-favourites-"][class$="__view-all"],
+  body.template-index .faq .btn,
+  /* Product card "View product" buttons */
+  body.template-index [class^="ai-cg__button-"],
+  body.template-index [class^="ai-favourites-"][class$="__view"],
+  body.template-index [class^="ai-nursery-"][class$="__view"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--sbl-btn-bg) !important;
+    color: var(--sbl-btn-text) !important;
+    border: 1.5px solid var(--sbl-btn-bg) !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: var(--sbl-btn-shadow);
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  body.template-index [class^="ai-hero-slider-"][class$="__button"]:hover,
+  body.template-index [class^="ai-services-banner-"][class$="__link"]:hover,
+  body.template-index [class^="ai-story__btn-"]:hover,
+  body.template-index [class^="ai-square-blog-boxes-"][class$="__button"]:hover,
+  body.template-index [class^="plant-care-help__link-"]:hover,
+  body.template-index [class^="ai-farm-feature-"][class$="__button"]:hover,
+  body.template-index [class^="ai-plant-finder-"][class$="__button"]:hover,
+  body.template-index [class^="ai-favourites-"][class$="__view-all"]:hover,
+  body.template-index .faq .btn:hover,
+  body.template-index [class^="ai-cg__button-"]:hover,
+  body.template-index [class^="ai-favourites-"][class$="__view"]:hover,
+  body.template-index [class^="ai-nursery-"][class$="__view"]:hover,
+  body.template-index [class^="ai-hero-slider-"][class$="__button"]:focus-visible,
+  body.template-index [class^="ai-services-banner-"][class$="__link"]:focus-visible,
+  body.template-index [class^="ai-story__btn-"]:focus-visible,
+  body.template-index [class^="ai-square-blog-boxes-"][class$="__button"]:focus-visible,
+  body.template-index [class^="plant-care-help__link-"]:focus-visible,
+  body.template-index [class^="ai-farm-feature-"][class$="__button"]:focus-visible,
+  body.template-index [class^="ai-plant-finder-"][class$="__button"]:focus-visible,
+  body.template-index [class^="ai-favourites-"][class$="__view-all"]:focus-visible,
+  body.template-index .faq .btn:focus-visible,
+  body.template-index [class^="ai-cg__button-"]:focus-visible,
+  body.template-index [class^="ai-favourites-"][class$="__view"]:focus-visible,
+  body.template-index [class^="ai-nursery-"][class$="__view"]:focus-visible {
+    background: var(--sbl-btn-hover-bg) !important;
+    border-color: var(--sbl-btn-hover-bg) !important;
+    color: var(--sbl-btn-hover-text) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--sbl-btn-shadow-hover);
+  }
+
+  /* "Buy Now!" card next to the plant categories: same colours, keeps its large card shape */
+  body.template-index [class^="ai-plant-category-"][class$="__cta"] {
+    background: var(--sbl-btn-bg) !important;
+    color: var(--sbl-btn-text) !important;
+    transition: background-color .25s ease, color .25s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  body.template-index [class^="ai-plant-category-"][class$="__cta"]:hover,
+  body.template-index [class^="ai-plant-category-"][class$="__cta"]:focus-visible {
+    background: var(--sbl-btn-hover-bg) !important;
+    color: var(--sbl-btn-hover-text) !important;
+  }
+  body.template-index [class^="ai-plant-category-"][class$="__cta"] [class^="ai-plant-category-"][class$="__arrow"] { color: inherit !important; }
+
+  /* Product card "Add to cart": round icon in the same colours */
+  body.template-index [class^="ai-cg__cart-"],
+  body.template-index [class^="ai-favourites-"][class$="__cart-icon"],
+  body.template-index [class^="ai-nursery-"][class$="__cart"] {
+    background: var(--sbl-btn-bg) !important;
+    color: var(--sbl-btn-text) !important;
+    box-shadow: var(--sbl-btn-shadow);
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  body.template-index [class^="ai-cg__add-"]:hover [class^="ai-cg__cart-"],
+  body.template-index [class^="ai-favourites-"][class$="__add"]:hover [class$="__cart-icon"],
+  body.template-index [class^="ai-nursery-"][class$="__cart"]:hover,
+  body.template-index [class^="ai-cg__add-"]:focus-visible [class^="ai-cg__cart-"],
+  body.template-index [class^="ai-favourites-"][class$="__add"]:focus-visible [class$="__cart-icon"] {
+    background: var(--sbl-btn-hover-bg) !important;
+    color: var(--sbl-btn-hover-text) !important;
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.template-index [class$="__button"],
+    body.template-index [class$="__view"],
+    body.template-index [class$="__link"] { transition: none !important; transform: none !important; }
+  }
+</style>

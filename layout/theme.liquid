@@ -26,6 +26,7 @@
     <script>document.documentElement.classList.add('js');</script>
     {%- render 'css-variables' -%}
     {{ 'nursery.css' | asset_url | stylesheet_tag }}
+    {%- if template.name == 'index' -%}{%- render 'sbl-button-style' -%}{%- endif -%}
     <script src="{{ 'nursery.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
