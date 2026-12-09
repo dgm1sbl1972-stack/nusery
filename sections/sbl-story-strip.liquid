@@ -1,0 +1,52 @@
+{%- comment -%}
+  "From soil to your doorstep" story strip as a stand-alone section.
+  Reuses snippets/footer-story.liquid and the story styles that ship with the
+  footer (sections/footer.liquid), so both stay identical.
+{%- endcomment -%}
+<div class="sbl-footer sbl-story-band sbl-story-band--{{ section.id }}">
+  {% render 'footer-story', section: section %}
+</div>
+
+{% style %}
+  .sbl-story-band--{{ section.id }} {
+    --f-bg: {{ section.settings.background }}; --f-bg2: {{ section.settings.background_2 }};
+    --f-accent: {{ section.settings.accent }}; --f-text: {{ section.settings.text_color }};
+    background: linear-gradient(180deg, var(--f-bg) 0%, var(--f-bg2) 100%); color: var(--f-text);
+    font-size: 14px; line-height: 1.6;
+    margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+  .sbl-story-band--{{ section.id }} .sbl-story { border-bottom: 0; }
+  .sbl-story-band--{{ section.id }} .sbl-footer__wrap { max-width: 1760px; }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Soil to doorstep story",
+  "tag": "section",
+  "class": "section-sbl-story-strip",
+  "settings": [
+    { "type": "text", "id": "story_eyebrow", "label": "Eyebrow", "default": "How your plant reaches you" },
+    { "type": "text", "id": "story_heading", "label": "Heading", "default": "From soil to your doorstep" },
+    { "type": "text", "id": "story_1_title", "label": "Step 1 title", "default": "Rich compost" },
+    { "type": "text", "id": "story_1_text", "label": "Step 1 text", "default": "Garden and kitchen waste turns into nutrient-rich compost." },
+    { "type": "text", "id": "story_2_title", "label": "Step 2 title", "default": "The perfect mix" },
+    { "type": "text", "id": "story_2_text", "label": "Step 2 text", "default": "Compost is blended with soil into a light, balanced potting mix." },
+    { "type": "text", "id": "story_3_title", "label": "Step 3 title", "default": "Potted with care" },
+    { "type": "text", "id": "story_3_text", "label": "Step 3 text", "default": "Young saplings go into fresh mix and the right pot." },
+    { "type": "text", "id": "story_4_title", "label": "Step 4 title", "default": "Nursery grown" },
+    { "type": "text", "id": "story_4_text", "label": "Step 4 text", "default": "Plants grow strong in our nursery with sun, water and expert care." },
+    { "type": "text", "id": "story_5_title", "label": "Step 5 title", "default": "Packed & delivered" },
+    { "type": "text", "id": "story_5_text", "label": "Step 5 text", "default": "Hand-packed safely and delivered fresh across Bengaluru." },
+    { "type": "text", "id": "story_6_title", "label": "Step 6 title", "default": "Happy at home" },
+    { "type": "text", "id": "story_6_text", "label": "Step 6 text", "default": "Your new green friend settles in, with our care tips by your side." },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "background", "label": "Background top", "default": "#1a2e10" },
+    { "type": "color", "id": "background_2", "label": "Background bottom", "default": "#0d5a24" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#e9f1e4" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#ffd60a" },
+    { "type": "range", "id": "margin_top", "label": "Space above", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "margin_bottom", "label": "Space below", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Soil to doorstep story" }]
+}
+{% endschema %}

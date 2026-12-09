@@ -1655,6 +1655,10 @@
         "text_color": "#1f5130",
         "accent_color": "#e0a800"
       }
+    },
+    "story_strip": {
+      "type": "sbl-story-strip",
+      "settings": {}
     }
   },
   "order": [
@@ -1677,6 +1681,7 @@
     "179024742622a7c64a",
     "1790246288989fe778",
     "faq",
+    "story_strip",
     "1790763684301c8e59",
     "cta_banner",
     "17902340700a400c12",

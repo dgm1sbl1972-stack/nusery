@@ -14,12 +14,41 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "shop": { "type": "menu", "settings": { "heading": "Shop", "menu": "footer-shop" } },
-        "gifting": { "type": "menu", "settings": { "heading": "Gifting & Services", "menu": "footer-gifting" } },
-        "company": { "type": "menu", "settings": { "heading": "Company", "menu": "footer-company" } },
-        "help": { "type": "menu", "settings": { "heading": "Help", "menu": "footer-help" } }
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "gifting": {
+          "type": "menu",
+          "settings": {
+            "heading": "Gifting & Services",
+            "menu": "footer-gifting"
+          }
+        },
+        "company": {
+          "type": "menu",
+          "settings": {
+            "heading": "Company",
+            "menu": "footer-company"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer-help"
+          }
+        }
       },
-      "block_order": ["shop", "gifting", "company", "help"],
+      "block_order": [
+        "shop",
+        "gifting",
+        "company",
+        "help"
+      ],
       "settings": {
         "logo": "shopify://shop_images/Untitled_design_25.png",
         "brand_name": "SBL Nursery",
@@ -37,9 +66,12 @@
         "email": "sblnursery2026@gmail.com",
         "hours": "Mon – Sat, 9:30 am – 6:30 pm",
         "copyright_note": "Grown with love in Bengaluru.",
-        "show_payment_icons": true
+        "show_payment_icons": true,
+        "show_story": false
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }
