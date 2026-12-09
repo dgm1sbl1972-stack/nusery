@@ -28,6 +28,7 @@
   .article__banner { position: relative; overflow: hidden; height: {{ section.settings.banner_height_mobile }}px; border-radius: 18px; background: #eef1ea; }
   @media (min-width: 750px) { .article__banner { height: {{ section.settings.banner_height }}px; } }
   .article__banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .article__content a { text-decoration: underline; text-decoration-color: #f0c000; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   {%- if section.settings.limit_content_images %}
   .article__content img { display: block; width: auto; max-width: 100%; max-height: {{ section.settings.content_image_max }}px; margin: 24px auto; object-fit: contain; }
   {%- endif %}
