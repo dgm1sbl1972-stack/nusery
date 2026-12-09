@@ -3,20 +3,28 @@
   Reuses snippets/footer-story.liquid and the story styles that ship with the
   footer (sections/footer.liquid), so both stay identical.
 {%- endcomment -%}
-<div class="sbl-footer sbl-story-band sbl-story-band--{{ section.id }}">
+<div class="sbl-story-band sbl-story-band--{{ section.id }}">
   {% render 'footer-story', section: section %}
 </div>
 
 {% style %}
   .sbl-story-band--{{ section.id }} {
-    --f-bg: {{ section.settings.background }}; --f-bg2: {{ section.settings.background_2 }};
+    --f-bg: {{ section.settings.background }};
     --f-accent: {{ section.settings.accent }}; --f-text: {{ section.settings.text_color }};
-    background: linear-gradient(180deg, var(--f-bg) 0%, var(--f-bg2) 100%); color: var(--f-text);
+    background: var(--f-bg); color: var(--f-text);
     font-size: 14px; line-height: 1.6;
     margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;
   }
-  .sbl-story-band--{{ section.id }} .sbl-story { border-bottom: 0; }
+  .sbl-story-band--{{ section.id }} .sbl-story { border-bottom: 0; background: none; }
   .sbl-story-band--{{ section.id }} .sbl-footer__wrap { max-width: 1760px; }
+  .sbl-story-band--{{ section.id }} .sbl-story__eyebrow { color: {{ section.settings.eyebrow_color }}; }
+  .sbl-story-band--{{ section.id }} .sbl-story__title,
+  .sbl-story-band--{{ section.id }} .sbl-story__step-title { color: {{ section.settings.heading_color }}; }
+  .sbl-story-band--{{ section.id }} .sbl-story__step-text { opacity: .85; }
+  .sbl-story-band--{{ section.id }} .sbl-story__path { border-top-color: {{ section.settings.path_color }}; }
+  @media (max-width: 749px) {
+    .sbl-story-band--{{ section.id }} .sbl-story__step { background: rgba(255,255,255,.7); border-color: rgba(31,81,48,.12); }
+  }
 {% endstyle %}
 
 {% schema %}
@@ -40,10 +48,12 @@
     { "type": "text", "id": "story_6_title", "label": "Step 6 title", "default": "Happy at home" },
     { "type": "text", "id": "story_6_text", "label": "Step 6 text", "default": "Your new green friend settles in, with our care tips by your side." },
     { "type": "header", "content": "Colours and spacing" },
-    { "type": "color", "id": "background", "label": "Background top", "default": "#1a2e10" },
-    { "type": "color", "id": "background_2", "label": "Background bottom", "default": "#0d5a24" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#e9f1e4" },
-    { "type": "color", "id": "accent", "label": "Accent", "default": "#ffd60a" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f8f4ec" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "default": "#1f5130" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#3d4a40" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#2f8a4c" },
+    { "type": "color", "id": "accent", "label": "Step number badges", "default": "#ffd60a" },
+    { "type": "color", "id": "path_color", "label": "Dashed path", "default": "#c9a227" },
     { "type": "range", "id": "margin_top", "label": "Space above", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 },
     { "type": "range", "id": "margin_bottom", "label": "Space below", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 }
   ],
