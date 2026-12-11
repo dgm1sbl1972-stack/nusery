@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bhagyalakshmi Sugar – New Look (9:16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#222;display:flex;justify-content:center}
+  .canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif;
+    background:
+      radial-gradient(ellipse 60% 40% at 62% 58%, #fffbe8 0%, rgba(255,251,232,0) 70%),
+      linear-gradient(170deg,#f8ecb8 0%,#f0dc8c 55%,#e4c564 100%);}
+
+  /* curtains pulled open on both sides */
+  .curtain{position:absolute;top:-20px;height:1980px;width:190px;
+    background:repeating-linear-gradient(90deg,#6e0710 0,#a10f1c 18px,#d12a33 36px,#e8434a 46px,#c11d28 58px,#8c0b16 76px,#6e0710 88px);}
+  .curtain::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 85%,rgba(0,0,0,.45) 100%)}
+  .cl{left:-40px;clip-path:path('M 0 0 L 190 0 C 150 300 120 600 150 900 C 175 1150 120 1500 160 1980 L 0 1980 Z');
+    filter:drop-shadow(14px 0 20px rgba(0,0,0,.35))}
+  .cr{right:-40px;clip-path:path('M 0 0 L 190 0 L 190 1980 L 30 1980 C 70 1500 15 1150 40 900 C 70 600 40 300 0 0 Z')}
+  .valance{position:absolute;top:0;left:0;right:0;height:70px;
+    background:repeating-radial-gradient(circle at 45px -20px,#a10f1c 0 60px,#7a0912 60px 90px);
+    -webkit-mask:radial-gradient(circle at 45px 0,#000 70px,transparent 71px) 0 0/90px 70px repeat-x;
+            mask:radial-gradient(circle at 45px 0,#000 70px,transparent 71px) 0 0/90px 70px repeat-x;
+    filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+
+  .rays{position:absolute;left:640px;top:1110px;width:1600px;height:1600px;margin:-800px 0 0 -800px;
+    background:repeating-conic-gradient(rgba(255,255,255,.28) 0 6deg,rgba(255,255,255,0) 6deg 18deg);
+    -webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+
+  /* headline */
+  .eyebrow{position:absolute;top:140px;left:0;right:0;text-align:center;font-size:30px;font-weight:700;
+    letter-spacing:8px;color:#a10f1c;text-transform:uppercase}
+  .headline{position:absolute;top:185px;left:0;right:0;text-align:center;font-family:'Anton',sans-serif;
+    font-size:132px;line-height:1;color:#3e4c16;letter-spacing:2px;text-transform:uppercase}
+  .headline span{color:#c8202a}
+  .sub{position:absolute;top:370px;left:0;right:0;text-align:center;font-size:36px;font-weight:600;color:#4d5e1e}
+
+  /* old pack */
+  .old-wrap{position:absolute;left:170px;top:560px;width:250px;transform:rotate(-10deg)}
+  .old{width:100%;filter:grayscale(.35) drop-shadow(-10px 16px 16px rgba(60,40,0,.3));opacity:.9}
+  .label{display:inline-block;padding:8px 22px;border-radius:30px;font-weight:800;font-size:24px;letter-spacing:3px}
+  .old-wrap .label{position:absolute;left:50%;top:-56px;transform:translateX(-50%);background:#fff;color:#6b6b6b;
+    box-shadow:0 6px 12px rgba(0,0,0,.15)}
+
+  /* arrow */
+  .arrow{position:absolute;left:400px;top:470px;width:300px;height:180px}
+
+  /* new pack */
+  .new{position:absolute;left:330px;top:640px;width:590px;transform:rotate(5deg);
+    filter:drop-shadow(-26px 38px 34px rgba(60,40,0,.4))}
+  .burst{position:absolute;left:790px;top:610px;width:200px;height:200px;
+    background:#c8202a;clip-path:polygon(50% 0%,61% 12%,76% 5%,80% 21%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 79%,76% 95%,61% 88%,50% 100%,39% 88%,24% 95%,20% 79%,4% 76%,10% 61%,0% 50%,10% 39%,4% 24%,20% 21%,24% 5%,39% 12%);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;transform:rotate(12deg);
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+  .burst b{font-family:'Anton',sans-serif;font-size:62px;line-height:.95;letter-spacing:2px}
+  .burst small{font-size:20px;font-weight:700;letter-spacing:3px}
+
+  .spark{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px;
+    box-shadow:0 0 14px 4px rgba(255,255,255,.95)}
+
+  /* bottom copy */
+  .bottom{position:absolute;left:0;right:0;bottom:230px;text-align:center;color:#3e4c16}
+  .bottom p{font-size:40px;font-weight:700;line-height:1.3}
+  .bottom p span{color:#c8202a}
+  .since{position:absolute;left:0;right:0;bottom:150px;display:flex;gap:16px;align-items:center;justify-content:center;
+    font-size:24px;font-weight:600;letter-spacing:4px;color:#5d6a26;text-transform:uppercase}
+  .since i{width:10px;height:10px;border-radius:50%;background:#c8202a;display:block}
+  .tag{position:absolute;left:0;right:0;bottom:75px;text-align:center;font-size:30px;font-weight:800;color:#a10f1c}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="rays"></div>
+
+  <div class="eyebrow">The wait is over</div>
+  <div class="headline">Our <span>New</span> Look</div>
+  <div class="sub">Same trusted sugar. A fresh new pack.</div>
+
+  <div class="old-wrap">
+    <span class="label">OLD</span>
+    <img class="old" src="old-pack.webp" alt="Old Bhagyalakshmi Sugar pack">
+  </div>
+
+  <svg class="arrow" viewBox="0 0 300 180" fill="none">
+    <path d="M15 140 C 60 30, 200 10, 262 118" stroke="#c8202a" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"/>
+    <path d="M222 110 L 266 130 L 274 82" stroke="#c8202a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <img class="new" src="pack.webp" alt="New Bhagyalakshmi Sugar pack">
+  <div class="burst"><b>NEW</b><small>LOOK</small></div>
+
+  <div class="spark" style="left:300px;top:1450px"></div>
+  <div class="spark" style="left:900px;top:1300px;width:10px;height:10px"></div>
+  <div class="spark" style="left:250px;top:1180px;width:10px;height:10px"></div>
+  <div class="spark" style="left:860px;top:870px;width:9px;height:9px"></div>
+
+  <div class="bottom">
+    <p>The purity you've <span>trusted since 1972</span>,<br>now dressed in a brand-new pack.</p>
+  </div>
+  <div class="since"><span>Tested</span><i></i><span>Tasted</span><i></i><span>Trusted</span></div>
+  <div class="tag">#BhagyalakshmiSugar</div>
+
+  <div class="curtain cl"></div>
+  <div class="curtain cr"></div>
+  <div class="valance"></div>
+</div>
+</body>
+</html>
