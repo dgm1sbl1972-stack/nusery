@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bhagyalakshmi Sugar – 2-part story (9:16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#222;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0}
+  .canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 55%, #fffbe8 0%, rgba(255,251,232,0) 70%),
+      linear-gradient(170deg,#f8ecb8 0%,#f0dc8c 55%,#e4c564 100%);}
+
+  /* story progress bars */
+  .progress{position:absolute;top:40px;left:60px;right:60px;display:flex;gap:14px;z-index:5}
+  .progress i{flex:1;height:8px;border-radius:4px;background:rgba(122,9,18,.25)}
+  .progress i.on{background:#a10f1c}
+  .part{position:absolute;top:66px;right:60px;font-size:24px;font-weight:700;letter-spacing:3px;color:#a10f1c;z-index:5}
+
+  /* curtains */
+  .curtain{position:absolute;top:-20px;height:1980px;
+    background:repeating-linear-gradient(90deg,#6e0710 0,#a10f1c 18px,#d12a33 36px,#e8434a 46px,#c11d28 58px,#8c0b16 76px,#6e0710 88px);}
+  .curtain::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 85%,rgba(0,0,0,.45) 100%)}
+  /* open (story 2) */
+  .open .cl{left:-40px;width:190px;clip-path:path('M 0 0 L 190 0 C 150 300 120 600 150 900 C 175 1150 120 1500 160 1980 L 0 1980 Z')}
+  .open .cr{right:-40px;width:190px;clip-path:path('M 0 0 L 190 0 L 190 1980 L 30 1980 C 70 1500 15 1150 40 900 C 70 600 40 300 0 0 Z')}
+  /* half closed (story 1) */
+  .closing .cl{left:-40px;width:290px;clip-path:path('M 0 0 L 230 0 C 250 400 200 800 240 1150 C 270 1450 220 1700 260 1980 L 0 1980 Z')}
+  .closing .cr{right:-40px;width:290px;clip-path:path('M 60 0 L 290 0 L 290 1980 L 30 1980 C 70 1700 20 1450 50 1150 C 90 800 40 400 60 0 Z')}
+  .valance{position:absolute;top:0;left:0;right:0;height:70px;
+    background:repeating-radial-gradient(circle at 45px -20px,#a10f1c 0 60px,#7a0912 60px 90px);
+    -webkit-mask:radial-gradient(circle at 45px 0,#000 70px,transparent 71px) 0 0/90px 70px repeat-x;
+            mask:radial-gradient(circle at 45px 0,#000 70px,transparent 71px) 0 0/90px 70px repeat-x;
+    filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+
+  .rays{position:absolute;left:540px;top:1060px;width:1700px;height:1700px;margin:-850px 0 0 -850px;
+    background:repeating-conic-gradient(rgba(255,255,255,.3) 0 6deg,rgba(255,255,255,0) 6deg 18deg);
+    -webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+
+  .eyebrow{position:absolute;top:170px;left:0;right:0;text-align:center;font-size:30px;font-weight:700;
+    letter-spacing:8px;color:#a10f1c;text-transform:uppercase}
+  .headline{position:absolute;top:215px;left:0;right:0;text-align:center;font-family:'Anton',sans-serif;
+    font-size:132px;line-height:1.02;color:#3e4c16;letter-spacing:2px;text-transform:uppercase}
+  .headline span{color:#c8202a}
+  .sub{position:absolute;left:0;right:0;text-align:center;font-size:36px;font-weight:600;color:#4d5e1e;line-height:1.35}
+
+  .pack{position:absolute;left:50%;filter:drop-shadow(-24px 36px 32px rgba(60,40,0,.4))}
+
+  .burst{position:absolute;width:210px;height:210px;background:#c8202a;
+    clip-path:polygon(50% 0%,61% 12%,76% 5%,80% 21%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 79%,76% 95%,61% 88%,50% 100%,39% 88%,24% 95%,20% 79%,4% 76%,10% 61%,0% 50%,10% 39%,4% 24%,20% 21%,24% 5%,39% 12%);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;transform:rotate(12deg);
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+  .burst b{font-family:'Anton',sans-serif;font-size:64px;line-height:.95;letter-spacing:2px}
+  .burst small{font-size:20px;font-weight:700;letter-spacing:3px}
+
+  .chip{position:absolute;padding:14px 30px;border-radius:40px;background:#fff;font-weight:800;font-size:26px;
+    letter-spacing:3px;color:#7a7a7a;box-shadow:0 8px 16px rgba(0,0,0,.18)}
+
+  .spark{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px;
+    box-shadow:0 0 14px 4px rgba(255,255,255,.95)}
+
+  .bottom{position:absolute;left:0;right:0;text-align:center;color:#3e4c16}
+  .bottom p{font-size:40px;font-weight:700;line-height:1.3}
+  .bottom p span{color:#c8202a}
+  .since{position:absolute;left:0;right:0;bottom:150px;display:flex;gap:16px;align-items:center;justify-content:center;
+    font-size:24px;font-weight:600;letter-spacing:4px;color:#5d6a26;text-transform:uppercase}
+  .since i{width:10px;height:10px;border-radius:50%;background:#c8202a;display:block}
+  .tag{position:absolute;left:0;right:0;bottom:75px;text-align:center;font-size:30px;font-weight:800;color:#a10f1c}
+
+  .tap{position:absolute;left:50%;bottom:150px;font-size:30px!important;transform:translateX(-50%);display:flex;align-items:center;gap:18px;
+    padding:22px 44px;border-radius:60px;background:#a10f1c;color:#fff;font-weight:800;font-size:32px;letter-spacing:2px;
+    box-shadow:0 12px 26px rgba(0,0,0,.3);white-space:nowrap}
+  .tap svg{width:34px;height:34px}
+</style>
+</head>
+<body>
+
+<!-- STORY 1 : goodbye old look -->
+<div class="canvas closing" id="story1">
+  <div class="rays"></div>
+  
+
+  <div class="eyebrow">Since 1972</div>
+  <div class="headline" style="font-size:104px">You've known<br>us <span>like this</span></div>
+  <div class="sub" style="top:500px">For years, this pack has brought<br>sweetness to your kitchen.</div>
+
+  <div class="chip" style="left:50%;top:690px;transform:translateX(-50%) rotate(-4deg)">THE OLD LOOK</div>
+  <img class="pack" src="old-pack.webp" alt="Old Bhagyalakshmi Sugar pack"
+       style="top:780px;width:480px;margin-left:-240px;transform:rotate(-5deg)">
+
+  <div class="spark" style="left:330px;top:900px"></div>
+  <div class="spark" style="left:760px;top:1150px;width:10px;height:10px"></div>
+  <div class="spark" style="left:310px;top:1420px;width:10px;height:10px"></div>
+
+  <div class="bottom" style="bottom:300px">
+    <p>But something <span>new</span> is here…</p>
+  </div>
+  <div class="tap">TAP TO SEE OUR NEW LOOK
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </div>
+  <div class="tag">#BhagyalakshmiSugar</div>
+
+  <div class="curtain cl"></div>
+  <div class="curtain cr"></div>
+  <div class="valance"></div>
+</div>
+
+<!-- STORY 2 : hello new look -->
+<div class="canvas open" id="story2">
+  <div class="rays"></div>
+  
+
+  <div class="eyebrow">Say hello to</div>
+  <div class="headline">Our <span>New</span> Look</div>
+  <div class="sub" style="top:375px">Same trusted sugar. A fresh new pack.</div>
+
+  <img class="pack" src="pack.webp" alt="New Bhagyalakshmi Sugar pack"
+       style="top:500px;width:640px;margin-left:-320px;transform:rotate(4deg)">
+  <div class="burst" style="left:770px;top:470px"><b>NEW</b><small>LOOK</small></div>
+
+  <div class="spark" style="left:220px;top:700px"></div>
+  <div class="spark" style="left:880px;top:1250px;width:10px;height:10px"></div>
+  <div class="spark" style="left:200px;top:1350px;width:10px;height:10px"></div>
+  <div class="spark" style="left:860px;top:820px;width:9px;height:9px"></div>
+
+  <div class="bottom" style="bottom:230px">
+    <p>The purity you've <span>trusted since 1972</span>,<br>now dressed in a brand-new pack.</p>
+  </div>
+  <div class="since"><span>Tested</span><i></i><span>Tasted</span><i></i><span>Trusted</span></div>
+  <div class="tag">#BhagyalakshmiSugar</div>
+
+  <div class="curtain cl"></div>
+  <div class="curtain cr"></div>
+  <div class="valance"></div>
+</div>
+
+</body>
+</html>
